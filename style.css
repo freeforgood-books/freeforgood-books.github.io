@@ -1,0 +1,154 @@
+/* Free for Good Books. Navy and gold, light and dark (follows the phone's setting). */
+
+@font-face { font-family: Literata; font-weight: 400; font-display: swap; src: url(fonts/literata-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Literata; font-weight: 700; font-display: swap; src: url(fonts/literata-latin-700-normal.woff2) format("woff2"); }
+
+/* ---- colors ---- */
+:root {
+  color-scheme: light dark;
+  --page: #f3f5fb;
+  --text: #14213d;
+  --soft: #46506b;
+  --link: #1d3f94;
+  --band: #10204a;
+  --band-text: #f4f6fc;
+  --gold: #e9bf5b;
+  --board: #c4932c;
+  --board-edge: #7f5c14;
+  --button: #10204a;
+  --button-text: #ffffff;
+  --button-soft: #f0d48f;
+  --focus: #1d3f94;
+  --shadow: rgb(16 32 74 / .28);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0a1329;
+    --text: #edf0fa;
+    --soft: #b6c0da;
+    --link: #a9c1ff;
+    --board: #cf9f3a;
+    --board-edge: #6d4f12;
+    --button: #e9bf5b;
+    --button-text: #10204a;
+    --button-soft: #10204a;
+    --focus: #a9c1ff;
+    --shadow: rgb(0 0 0 / .5);
+  }
+}
+
+/* ---- base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* On iPhone and iPad, follow the text size picked in Settings */
+@supports (font: -apple-system-body) {
+  @media (hover: none) { html { font: -apple-system-body; } }
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: Literata, Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+.wrap {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: 1.6rem; }
+p { margin: 0; }
+a { color: var(--link); text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- top band ---- */
+header { background: var(--band); color: var(--band-text); padding: calc(2.5rem + env(safe-area-inset-top)) 0 2.25rem; border-bottom: 6px solid var(--board); }
+h1 { color: var(--gold); font-size: clamp(2.3rem, 1.6rem + 3.6vw, 3.9rem); letter-spacing: -.015em; }
+.lead { font-size: 1.25rem; margin-top: .75rem; }
+.credit { margin-top: .35rem; }
+
+/* ---- the shelf: covers stand on one gold board, labels hang below it ---- */
+main { padding-bottom: 1rem; }
+section { padding-top: 2.5rem; }
+.shelf {
+  --board-h: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 2rem 0 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.25rem 2.5rem;
+  overflow-x: clip;
+  overflow-clip-margin: 6px;
+}
+.shelf li { position: relative; display: flex; flex-direction: column; min-width: 0; }
+/* The board runs past the last book, so a half-empty row still has a full shelf */
+.shelf li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: calc(var(--cover-w) * 1.6);
+  height: var(--board-h);
+  background: var(--board);
+  border-bottom: 4px solid var(--board-edge);
+}
+.shelf { --cover-w: min(15rem, 68vw); }
+.cover {
+  display: block;
+  width: var(--cover-w);
+  height: calc(var(--cover-w) * 1.6);
+  margin: 0 auto;
+  border-radius: 3px 3px 0 0;
+  box-shadow: 0 0 18px var(--shadow);
+}
+.label { flex: 1; display: flex; flex-direction: column; gap: .7rem; padding-top: calc(var(--board-h) + 1.2rem); }
+h3 { font-size: 1.45rem; }
+.sub { color: var(--soft); margin-top: -.45rem; }
+.terms { font-size: 1rem; line-height: 1.5; color: var(--soft); }
+.terms strong { color: var(--text); }
+.terms a { display: flex; align-items: center; min-height: 44px; width: fit-content; }
+.get {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  align-content: center;
+  gap: 0 .6rem;
+  min-height: 52px;
+  padding: .6rem 1.25rem;
+  border-radius: 8px;
+  background: var(--button);
+  color: var(--button-text);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+.get small { font-weight: 400; font-size: 1rem; color: var(--button-soft); }
+.get:hover { text-decoration: underline; }
+.get:active { opacity: .85; }
+
+@media (min-width: 40rem) {
+  .shelf { grid-template-columns: 1fr 1fr; --cover-w: min(15rem, 36vw); }
+  .shelf li::before { width: calc(200% + 2.5rem); }
+  .cover { margin-left: 1rem; }
+}
+
+/* ---- notes ---- */
+.notes { padding-top: 3.5rem; }
+.notes p { max-width: 42rem; margin-top: .9rem; }
+dl { margin: 1.1rem 0 0; display: grid; gap: 1.1rem 2.5rem; }
+dl > div { min-width: 0; }
+dt { font-weight: 700; }
+dd { margin: .15rem 0 0; overflow-wrap: anywhere; }
+@media (min-width: 40rem) { dl { grid-template-columns: 1fr 1fr; } }
+
+footer { margin-top: 2.5rem; padding: 1.5rem 0 calc(1.75rem + env(safe-area-inset-bottom)); color: var(--soft); }
+
+@media print { header { color: #000; background: none; } h1 { color: #000; } }

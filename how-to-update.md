@@ -1,0 +1,73 @@
+# How to update the shelf
+
+## Before any book goes up
+
+- The owner has seen the book and said yes to making it public.
+- Its waiting date, if it has one, has passed. **Anything in this repo is public right away, even if the page doesn't show it.** So a waiting book's file stays off GitHub completely.
+- The sharing terms on the page match the book's own "Copyright and credits" page.
+
+## Add a book from your iPhone: the easy way
+
+1. In the Ebooks Studio Project in Claude, start a new chat on Opus 5.6, High.
+2. Attach the finished EPUB.
+3. Send: "Release work on Opus 5.6, High. Add this book to the bookshelf. Read PROGRESS.md and how-to-update.md in freeforgood-books/freeforgood-books.github.io first. Show me the page before you publish."
+4. Look at the preview and say yes.
+
+Claude makes the cover picture, writes the block, runs the checks and publishes.
+
+## Add a book from your iPhone: by hand
+
+Have two files ready in the Files app: the EPUB, and its cover as a tall JPG (640 by 1024 is ideal). Use only letters, numbers and `_` in both names. The EPUB must be under 25 MB, GitHub's limit for uploading in a browser.
+
+**1. Upload the EPUB.** In Safari, sign in to GitHub and open `github.com/freeforgood-books/freeforgood-books.github.io`. Tap the `books` folder → **Add file** → **Upload files** → pick the EPUB → **Commit changes**. If you can't see Add file, ask Safari for the desktop website from the page menu next to the address.
+
+**2. Upload the cover.** The same way, in the `covers` folder.
+
+**3. Add the block.** Open `index.html` → the pencil (Edit). Find the line that starts `<!-- ADD NEW BOOKS HERE`. Paste this right under it, then change every part in CAPITALS:
+
+```html
+<!-- BOOK START: TITLE -->
+<li>
+  <img class="cover" src="covers/COVER_FILE.jpg" width="640" height="1024" alt="Cover: WHAT THE PICTURE SHOWS.">
+  <div class="label">
+    <h3>TITLE</h3>
+    <p class="sub">SUBTITLE</p>
+    <p>ONE OR TWO SHORT SENTENCES.</p>
+    <p class="terms"><strong>Free to share.</strong> ANY TERMS FROM THE BOOK'S CREDITS PAGE.</p>
+    <a class="get" href="books/BOOK_FILE.epub" download>Download <span class="vh">TITLE</span> <small>EPUB, SIZE MB</small></a>
+  </div>
+</li>
+<!-- BOOK END -->
+```
+
+If the book can't be sold, write "Free to share, not to sell." in the bold part. If it has a Creative Commons license, copy the license link line from another book with the same license.
+
+**4. Raise the version.** Near the bottom of `index.html`, change both version numbers (1.0.0 → 1.1.0). Tap **Commit changes**.
+
+**5. Look.** Wait two minutes, open the shelf, and try the new Download button.
+
+**6. Tidy up later.** Ask Claude to run the checks and update the README, CHANGELOG.md, PROGRESS.md and `check.py`.
+
+Capital letters matter: `Book.epub` and `book.epub` are different files here.
+
+## Replace or remove a book
+
+- **New edition:** upload the new EPUB with exactly the same name, then update the size on the page and the fingerprint in `check.py`.
+- **Remove:** delete its block from `index.html`, then its files. Old copies stay in the repo's history, so anything that must really disappear needs GitHub Support or a fresh repo.
+
+## Release steps (for Claude)
+
+1. Edit, then raise the version: the APP_VERSION comment and the footer in `index.html`, and the newest entry in `CHANGELOG.md`.
+2. Run `python3 check.py`. Add a new book's SHA-256 to its list only after matching it to the owner's file.
+3. Run the owner's release check and accessibility checker (no sheets or taps to add), then the accessibility and security reviews. Every line should pass; the self-test line says SKIP, since there's no self-test page.
+4. Take before and after screenshots at phone and desktop size, light and dark.
+5. Update the README (book table and Tested on), `CHANGELOG.md` and `PROGRESS.md`.
+6. Show the owner the page and the book list. Wait for a yes.
+7. Push through the owner's push check. Confirm the tag workflow passed and the pushed files match the tested ones.
+
+## Must not break
+
+- The page never loads anything from another site and has no scripts. The privacy lock in `index.html` enforces both.
+- EPUBs are never changed here. Fixes happen in the book itself.
+- File names in `books/` stay the same once shared, so old links keep working.
+- No names or personal details anywhere in this repo.
