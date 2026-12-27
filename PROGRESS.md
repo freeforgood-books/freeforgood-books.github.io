@@ -35,15 +35,14 @@ Where things live: the page is `index.html` and `style.css`. Steps are in `how-t
 ## Where things stand
 
 - **Version:** 1.1.0, the new look, released Dec 26, 2026. The owner saw it at phone and laptop size, light and dark, and said yes. The release, accessibility and security checks all passed. Same four books as 1.0.0, unchanged.
-- **Open:** confirm the v1.1.0 tag and the live page.
+- **Confirmed after the push (Dec 26, 2026):** the v1.1.0 tag is on the release commit, the files on GitHub match the tested ones byte for byte, and the live page shows 1.1.0 in a cloud browser, where picking a cover goes to its book.
+- **Open:** trying the four downloads on the live page.
 - **Monthly security sweep:** this repo isn't in it yet. The owner has been asked.
 - **Not checked:** a real iPhone, Kindle or Android phone, and a real screen reader.
 
 ## Next up
 
-Finish 1.1.0. Done when:
-- Someone on a phone can tell what the page is and easily reach any book's Download button.
-- It reads clearly in light and dark.
-- Each downloaded file is identical to the owner's finished EPUB.
+Finish 1.1.0. Left to check:
+- Each file downloaded from the live page is identical to the owner's finished EPUB. (The files on GitHub already match.)
 
 Then: one more book is waiting, and can't go up before January 1, 2027. The owner has it, with its cover and page block ready.
