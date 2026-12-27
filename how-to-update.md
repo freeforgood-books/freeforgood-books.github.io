@@ -17,17 +17,25 @@ Claude makes the cover picture, writes the block, runs the checks and publishes.
 
 ## Add a book from your iPhone: by hand
 
-Have two files ready in the Files app: the EPUB, and its cover as a tall JPG (640 by 1024 is ideal). Use only letters, numbers and `_` in both names. The EPUB must be under 25 MB, GitHub's limit for uploading in a browser.
+Have two files ready in the Files app: the EPUB, and its cover as a tall JPG (1000 by 1600 is ideal). Use only letters, numbers and `_` in both names. The EPUB must be under 25 MB, GitHub's limit for uploading in a browser.
 
 **1. Upload the EPUB.** In Safari, sign in to GitHub and open `github.com/freeforgood-books/freeforgood-books.github.io`. Tap the `books` folder → **Add file** → **Upload files** → pick the EPUB → **Commit changes**. If you can't see Add file, ask Safari for the desktop website from the page menu next to the address.
 
 **2. Upload the cover.** The same way, in the `covers` folder.
 
-**3. Add the block.** Open `index.html` → the pencil (Edit). Find the line that starts `<!-- ADD NEW BOOKS HERE`. Paste this right under it, then change every part in CAPITALS:
+**3. Add the cover and the block.** Open `index.html` → the pencil (Edit). Two pastes, and SHORTNAME is one lowercase word (like `lotus`), the same in both.
+
+First, find the line that starts `<!-- ADD NEW COVERS HERE`. Paste this right under it:
+
+```html
+  <li><a href="#SHORTNAME"><img src="covers/COVER_FILE.jpg" width="640" height="1024" alt="TITLE"></a></li>
+```
+
+Then find the line that starts `<!-- ADD NEW BOOKS HERE`. Paste this right under it, then change every part in CAPITALS:
 
 ```html
 <!-- BOOK START: TITLE -->
-<li>
+<li class="book SHORTNAME" id="SHORTNAME">
   <img class="cover" src="covers/COVER_FILE.jpg" width="640" height="1024" alt="Cover: WHAT THE PICTURE SHOWS.">
   <div class="label">
     <h3>TITLE</h3>
@@ -35,6 +43,7 @@ Have two files ready in the Files app: the EPUB, and its cover as a tall JPG (64
     <p>ONE OR TWO SHORT SENTENCES.</p>
     <p class="terms"><strong>Free to share.</strong> ANY TERMS FROM THE BOOK'S CREDITS PAGE.</p>
     <a class="get" href="books/BOOK_FILE.epub" download>Download <span class="vh">TITLE</span> <small>EPUB, SIZE MB</small></a>
+    <a class="back" href="#covers">Back to all covers</a>
   </div>
 </li>
 <!-- BOOK END -->
@@ -42,7 +51,9 @@ Have two files ready in the Files app: the EPUB, and its cover as a tall JPG (64
 
 If the book can't be sold, write "Free to share, not to sell." in the bold part. If it has a Creative Commons license, copy the license link line from another book with the same license.
 
-**4. Raise the version.** Near the bottom of `index.html`, change both version numbers (1.0.0 → 1.1.0). Tap **Commit changes**.
+The new book's scene is navy and gold until it gets its own colors. Claude can add those later: one light and one dark line for SHORTNAME under "book colors" in `style.css`. The scene shows the lower two thirds of the cover, so the title can stay at the top.
+
+**4. Raise the version.** Near the bottom of `index.html`, change both version numbers (for example 1.1.0 → 1.2.0). Tap **Commit changes**.
 
 **5. Look.** Wait two minutes, open the shelf, and try the new Download button.
 

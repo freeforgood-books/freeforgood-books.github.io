@@ -15,7 +15,12 @@ Where things live: the page is `index.html` and `style.css`. Steps are in `how-t
 
 ## Decisions
 
-- **Name and look:** "Free for Good Books", navy and gold, light and dark following the device. The owner picked these.
+- **Name:** "Free for Good Books". The owner picked it.
+- **Look (1.1.0):** the owner asked for three draft looks combined into one clean, elegant page. Covers first, then one scene per book: cover art across the page, the book's own colors, and an edge in its own shape. Light and dark follow the device.
+- **Picking a book is a plain link** to its scene, so it needs no script. `check.py` makes sure the covers up top match the books below.
+- **The scene is the cover file, cropped by the page:** a new book needs only one picture. The crop keeps the cover's lettering out of view, so on wide screens the picture must stay wider than tall.
+- **Navy and gold is now the fallback** for a book with no colors of its own yet. The two icons stay navy and gold.
+- **Two shape files per edge:** one for the bottom of the picture on phones, and a `-side` one for wide screens.
 - **Credit:** "Written and translated by Claude, an AI". The owner picked it.
 - **Newest first:** a new book goes at the top. The first four are in the order they were started, newest first, since all were finished the same day.
 - **Plain HTML, no scripts:** the safest page is one with no code. It also means a book can be added by hand from a phone.
@@ -29,15 +34,16 @@ Where things live: the page is `index.html` and `style.css`. Steps are in `how-t
 
 ## Where things stand
 
-- **Version:** 1.0.0, released Dec 26, 2026. The owner saw the page and said yes to these four books. The release, accessibility and security checks all passed.
-- **Open:** the owner checks that Pages is on and tries the four downloads on the live page.
+- **Version:** 1.1.0, the new look, released Dec 26, 2026. The owner saw it at phone and laptop size, light and dark, and said yes. The release, accessibility and security checks all passed. Same four books as 1.0.0, unchanged.
+- **Open:** confirm the v1.1.0 tag and the live page.
 - **Monthly security sweep:** this repo isn't in it yet. The owner has been asked.
 - **Not checked:** a real iPhone, Kindle or Android phone, and a real screen reader.
 
 ## Next up
 
-Finish 1.0.0. Done when:
-- Someone can open the link on a phone, see the four books, and download each one.
+Finish 1.1.0. Done when:
+- Someone on a phone can tell what the page is and easily reach any book's Download button.
+- It reads clearly in light and dark.
 - Each downloaded file is identical to the owner's finished EPUB.
 
 Then: one more book is waiting, and can't go up before January 1, 2027. The owner has it, with its cover and page block ready.

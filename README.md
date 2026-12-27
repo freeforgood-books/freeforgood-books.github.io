@@ -28,6 +28,7 @@ Each book's full terms and credits are on its "Copyright and credits" page.
 
 | Version | Date | Browser and device | Result |
 |---|---|---|---|
+| 1.1.0 | Dec 26, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 40 shelf checks, the release, accessibility and security checks, picking each book at phone size, and all four downloads identical to 1.0.0 |
 | 1.0.0 | Dec 26, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 38 shelf checks, the release, accessibility and security checks, and all four downloads identical to the finished books |
 
 Not yet tried on a real iPhone, Kindle or Android phone.
@@ -53,8 +54,9 @@ This shelf is for family and friends. Found a mistake? Tell the person who sent 
 | `index.html` | The page, with one block for each book |
 | `style.css` | Colors and layout |
 | `books/` | The EPUB files |
-| `covers/` | One cover picture for each book |
-| `fonts/` | The Literata font and its license (SIL Open Font License 1.1) |
+| `covers/` | One cover picture for each book, used up top and in its scene |
+| `edges/` | The shapes along each scene: petals, hills, waves and beads |
+| `fonts/` | The Marcellus and Alegreya Sans fonts and their license (SIL Open Font License 1.1) |
 | `favicon.png`, `apple-touch-icon.png` | The icons |
 | `check.py` | Checks that the page, books and covers agree |
 | `how-to-update.md` | How to add a book |

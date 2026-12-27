@@ -1,40 +1,46 @@
-/* Free for Good Books. Navy and gold, light and dark (follows the phone's setting). */
+/* Free for Good Books. Each book is its own scene: full-width cover art, its own colors and its own edge.
+   Light and dark follow the device. */
 
-@font-face { font-family: Literata; font-weight: 400; font-display: swap; src: url(fonts/literata-latin-400-normal.woff2) format("woff2"); }
-@font-face { font-family: Literata; font-weight: 700; font-display: swap; src: url(fonts/literata-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: Marcellus; font-weight: 400; font-display: swap; src: url(fonts/marcellus-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2"); }
 
-/* ---- colors ---- */
+/* ---- page colors ---- */
 :root {
   color-scheme: light dark;
-  --page: #f3f5fb;
-  --text: #14213d;
-  --soft: #46506b;
-  --link: #1d3f94;
-  --band: #10204a;
-  --band-text: #f4f6fc;
-  --gold: #e9bf5b;
-  --board: #c4932c;
-  --board-edge: #7f5c14;
-  --button: #10204a;
-  --button-text: #ffffff;
-  --button-soft: #f0d48f;
-  --focus: #1d3f94;
-  --shadow: rgb(16 32 74 / .28);
+  --gutter: min(1.6rem, 7vw);
+  --sky: #d3e4fb;
+  --sky-low: #fdeee2;
+  --page: #ffffff;
+  --text: #1a1d3a;
+  --focus: #1a1d3a;
+  --shadow: rgb(26 29 58 / .28);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --page: #0a1329;
-    --text: #edf0fa;
-    --soft: #b6c0da;
-    --link: #a9c1ff;
-    --board: #cf9f3a;
-    --board-edge: #6d4f12;
-    --button: #e9bf5b;
-    --button-text: #10204a;
-    --button-soft: #10204a;
-    --focus: #a9c1ff;
-    --shadow: rgb(0 0 0 / .5);
+    --sky: #0d1130;
+    --sky-low: #38296a;
+    --page: #0d1130;
+    --text: #f1f0fb;
+    --focus: #f1f0fb;
+    --shadow: rgb(0 0 0 / .45);
   }
+}
+
+/* ---- book colors ----
+   ground, words, title, button, button words; then the edge shape and its height.
+   A book with no color name of its own gets the navy and gold set. */
+.book     { --ground: #e3eafb; --ink: #14213d; --title: #1d3f94; --btn: #1d3f94; --btn-ink: #ffffff; --edge: url(edges/hills.svg); --side: url(edges/hills-side.svg); --edge-h: 48px; }
+.lotus    { --ground: #ffe3e1; --ink: #4d0a1b; --title: #a3152f; --btn: #8f1229; --btn-ink: #ffffff; --edge: url(edges/petals.svg); --side: url(edges/petals-side.svg); --edge-h: 34px; }
+.psalms   { --ground: #e8e2fc; --ink: #24124f; --title: #4a22a8; --btn: #40209a; --btn-ink: #ffffff; }
+.gospels  { --ground: #d5efec; --ink: #06333b; --title: #0a5b66; --btn: #0a4f59; --btn-ink: #ffffff; --edge: url(edges/waves.svg); --side: url(edges/waves-side.svg); --edge-h: 32px; }
+.religions { --ground: #ffe7ad; --ink: #33203a; --title: #7a3200; --btn: #33203a; --btn-ink: #ffd67a; --edge: url(edges/beads.svg); --side: url(edges/beads-side.svg); --edge-h: 20px; }
+@media (prefers-color-scheme: dark) {
+  .book     { --ground: #14224a; --ink: #edf0fa; --title: #e9bf5b; --btn: #e9bf5b; --btn-ink: #10204a; }
+  .lotus    { --ground: #4b0b19; --ink: #ffe9e4; --title: #ffc98a; --btn: #ffc98a; --btn-ink: #4b0b19; }
+  .psalms   { --ground: #1f1250; --ink: #efeaff; --title: #cdbcff; --btn: #cdbcff; --btn-ink: #1f1250; }
+  .gospels  { --ground: #06343c; --ink: #e2f6f3; --title: #ffc58c; --btn: #ffc58c; --btn-ink: #06343c; }
+  .religions { --ground: #33203a; --ink: #fff0cf; --title: #ffc540; --btn: #ffc540; --btn-ink: #33203a; }
 }
 
 /* ---- base ---- */
@@ -44,111 +50,143 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @supports (font: -apple-system-body) {
   @media (hover: none) { html { font: -apple-system-body; } }
 }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--page);
   color: var(--text);
-  font-family: Literata, Georgia, serif;
-  font-size: 1.0625rem;
-  line-height: 1.55;
+  font-family: "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+  font-size: 1.19rem;
+  line-height: 1.5;
   overflow-wrap: break-word;
 }
 .wrap {
-  max-width: 68rem;
+  max-width: 72rem;
   margin: 0 auto;
-  padding-left: max(1.25rem, env(safe-area-inset-left));
-  padding-right: max(1.25rem, env(safe-area-inset-right));
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
-h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
-h2 { font-size: 1.6rem; }
+h1, h2, h3 { font-family: Marcellus, Optima, Palatino, serif; font-weight: 400; line-height: 1.03; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.5rem, 1.3rem + 8.5vw, 5rem); letter-spacing: -.02em; }
+h2 { font-size: 1.9rem; line-height: 1.15; }
+h3 { font-size: clamp(2.5rem, 1.5rem + 6.5vw, 4.25rem); letter-spacing: -.02em; }
 p { margin: 0; }
-a { color: var(--link); text-underline-offset: .18em; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---- top band ---- */
-header { background: var(--band); color: var(--band-text); padding: calc(2.5rem + env(safe-area-inset-top)) 0 2.25rem; border-bottom: 6px solid var(--board); }
-h1 { color: var(--gold); font-size: clamp(2.3rem, 1.6rem + 3.6vw, 3.9rem); letter-spacing: -.015em; }
-.lead { font-size: 1.25rem; margin-top: .75rem; }
-.credit { margin-top: .35rem; }
-
-/* ---- the shelf: covers stand on one gold board, labels hang below it ---- */
-main { padding-bottom: 1rem; }
-section { padding-top: 2.5rem; }
-.shelf {
-  --board-h: 12px;
-  list-style: none;
-  margin: 0;
-  padding: 2rem 0 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3.25rem 2.5rem;
-  overflow-x: clip;
-  overflow-clip-margin: 6px;
-}
-.shelf li { position: relative; display: flex; flex-direction: column; min-width: 0; }
-/* The board runs past the last book, so a half-empty row still has a full shelf */
-.shelf li::before {
+/* ---- the opening: title, then every cover standing on a hill ---- */
+header { position: relative; background: linear-gradient(var(--sky), var(--sky-low)); padding: calc(2.75rem + env(safe-area-inset-top)) 0 2.5rem; }
+header::after {
   content: "";
   position: absolute;
   left: 0;
-  width: 100%;
-  top: calc(var(--cover-w) * 1.6);
-  height: var(--board-h);
-  background: var(--board);
-  border-bottom: 4px solid var(--board-edge);
+  right: 0;
+  bottom: -1px;
+  height: 3.75rem;
+  background: var(--page);
+  -webkit-mask: url(edges/horizon.svg) 0 0 / 100% 100% no-repeat;
+  mask: url(edges/horizon.svg) 0 0 / 100% 100% no-repeat;
 }
-.shelf { --cover-w: min(15rem, 68vw); }
-.cover {
-  display: block;
-  width: var(--cover-w);
-  height: calc(var(--cover-w) * 1.6);
-  margin: 0 auto;
-  border-radius: 3px 3px 0 0;
-  box-shadow: 0 0 18px var(--shadow);
+.lead { font-size: 1.35rem; line-height: 1.35; margin-top: 1.1rem; text-wrap: balance; }
+.credit { margin-top: .5rem; }
+nav { margin-top: 2.25rem; }
+nav h2 { font-size: 1.5rem; }
+.wall { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: min(1.25rem, 5vw); margin-top: 1rem; }
+.wall a { display: block; }
+.wall img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 8px 20px var(--shadow); }
+.wall a:active img { opacity: .85; }
+/* The cover you pick lifts a little */
+@media (prefers-reduced-motion: no-preference) {
+  .wall img { transition: transform .18s ease-out; }
+  .wall a:active img, .wall a:focus-visible img { transform: translateY(-6px); }
+  @media (hover: hover) { .wall a:hover img { transform: translateY(-6px); } }
 }
-.label { flex: 1; display: flex; flex-direction: column; gap: .7rem; padding-top: calc(var(--board-h) + 1.2rem); }
-h3 { font-size: 1.45rem; }
-.sub { color: var(--soft); margin-top: -.45rem; }
-.terms { font-size: 1rem; line-height: 1.5; color: var(--soft); }
-.terms strong { color: var(--text); }
-.terms a { display: flex; align-items: center; min-height: 44px; width: fit-content; }
+
+/* ---- one scene per book ---- */
+.book { background: var(--ground); color: var(--ink); --focus: var(--ink); }
+.cover { display: block; width: 100%; height: auto; aspect-ratio: 640 / 580; object-fit: cover; object-position: 50% 80%; }
+.label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.6rem max(var(--gutter), env(safe-area-inset-right)) 2.5rem max(var(--gutter), env(safe-area-inset-left));
+}
+/* The ground rises over the picture in the book's own shape */
+.label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: var(--edge-h);
+  background: var(--ground);
+  -webkit-mask: var(--edge) 50% 100% / auto 100% repeat-x;
+  mask: var(--edge) 50% 100% / auto 100% repeat-x;
+  clip-path: inset(1px 0 0); /* hides a hairline some browsers draw where the shape repeats */
+}
+h3 { color: var(--title); }
+.sub { font-family: Marcellus, Optima, Palatino, serif; font-size: 1.3rem; line-height: 1.25; margin-top: -.3rem; text-wrap: balance; }
+.terms { font-size: 1.1rem; border-top: 1px solid var(--title); padding-top: 1rem; margin-top: .25rem; }
+.terms a, .back { display: flex; align-items: center; min-height: 44px; width: fit-content; }
 .get {
-  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: center;
   align-content: center;
-  gap: 0 .6rem;
-  min-height: 52px;
-  padding: .6rem 1.25rem;
-  border-radius: 8px;
-  background: var(--button);
-  color: var(--button-text);
+  justify-content: space-between;
+  gap: 0 .75rem;
+  min-height: 56px;
+  padding: .6rem min(1.25rem, 5vw);
+  border-radius: 3px;
+  background: var(--btn);
+  color: var(--btn-ink);
   font-weight: 700;
-  font-size: 1.125rem;
+  font-size: 1.3rem;
   text-decoration: none;
 }
-.get small { font-weight: 400; font-size: 1rem; color: var(--button-soft); }
+.get small { font-weight: 400; font-size: 1.1rem; }
 .get:hover { text-decoration: underline; }
 .get:active { opacity: .85; }
 
+/* ---- notes ---- */
+.notes { padding-top: 3.25rem; }
+.notes p { max-width: 40rem; margin-top: 1rem; }
+dl { margin: 1.25rem 0 0; display: grid; gap: 1.25rem 3rem; }
+dl > div { min-width: 0; }
+dt { font-family: Marcellus, Optima, Palatino, serif; font-size: 1.3rem; }
+dd { margin: .15rem 0 0; max-width: 40rem; overflow-wrap: anywhere; }
+footer { margin-top: 2.5rem; padding: 1.5rem 0 calc(1.75rem + env(safe-area-inset-bottom)); }
+
+/* ---- wider screens: covers in a row, and each picture beside its words ---- */
 @media (min-width: 40rem) {
-  .shelf { grid-template-columns: 1fr 1fr; --cover-w: min(15rem, 36vw); }
-  .shelf li::before { width: calc(200% + 2.5rem); }
-  .cover { margin-left: 1rem; }
+  .wall { grid-template-columns: repeat(auto-fit, minmax(8rem, 13.5rem)); gap: 1.75rem; }
+  dl { grid-template-columns: 1fr 1fr; }
+}
+/* The picture stays a bit wider than tall, so the lettering on the cover stays out of view */
+@media (min-width: 72rem) {
+  header { padding-top: 4.5rem; }
+  nav { margin-top: 3rem; }
+  .book { display: grid; grid-template-columns: 1.3fr 1fr; min-height: 47vw; }
+  .cover { height: 0; min-height: 100%; aspect-ratio: auto; object-position: 50% 76%; }
+  .label { justify-content: center; gap: .8rem; padding: 1.25rem max(2.5rem, env(safe-area-inset-right)) 1.25rem 3rem; }
+  h3 { font-size: clamp(2.5rem, 4vw, 4.25rem); }
+  .label > * { width: 100%; max-width: 32rem; }
+  .label .terms a, .label .back { width: fit-content; }
+  .label::before {
+    max-width: none;
+    top: 0;
+    bottom: 0;
+    left: auto;
+    right: calc(100% - 1px);
+    width: var(--edge-h);
+    height: auto;
+    -webkit-mask: var(--side) 100% 50% / 100% auto repeat-y;
+    mask: var(--side) 100% 50% / 100% auto repeat-y;
+    clip-path: inset(0 0 0 1px);
+  }
 }
 
-/* ---- notes ---- */
-.notes { padding-top: 3.5rem; }
-.notes p { max-width: 42rem; margin-top: .9rem; }
-dl { margin: 1.1rem 0 0; display: grid; gap: 1.1rem 2.5rem; }
-dl > div { min-width: 0; }
-dt { font-weight: 700; }
-dd { margin: .15rem 0 0; overflow-wrap: anywhere; }
-@media (min-width: 40rem) { dl { grid-template-columns: 1fr 1fr; } }
-
-footer { margin-top: 2.5rem; padding: 1.5rem 0 calc(1.75rem + env(safe-area-inset-bottom)); color: var(--soft); }
-
-@media print { header { color: #000; background: none; } h1 { color: #000; } }
+@media print { header { background: none; } .book { background: none; color: #000; } }

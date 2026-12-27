@@ -23,7 +23,7 @@ def check(ok, what):
         fails.append(what)
 
 shelf = live[live.index('<ul class="shelf"'):]
-blocks = re.findall(r"<li>.*?</li>", shelf[:shelf.index("</ul>")], flags=re.S)
+blocks = re.findall(r"<li [^>]*>.*?</li>", shelf[:shelf.index("</ul>")], flags=re.S)
 linked, covers = [], []
 for b in blocks:
     title = re.search(r"<h3>(.*?)</h3>", b).group(1)
@@ -47,6 +47,11 @@ for b in blocks:
     check('class="terms"><strong>Free to share' in b, f"{title}: sharing terms shown")
     check(("not to sell" in opf) == ("not to sell" in b), f"{title}: selling rule matches the book")
 
+wall = re.search(r'<ul class="wall".*?</ul>', live, flags=re.S).group(0)
+picks = re.findall(r'<li><a href="#([^"]+)"><img src="covers/([^"]+)" width="640" height="1024" alt="([^"]+)"></a></li>', wall)
+shown = [(re.search(r'<li class="book[^"]*" id="([^"]+)"', b).group(1), c, re.search(r"<h3>(.*?)</h3>", b).group(1)) for b, c in zip(blocks, covers)]
+check(picks == shown and len(picks) == wall.count("<li>") and len({p[0] for p in picks}) == len(picks), "the covers up top match the books below, in the same order")
+check('id="covers"' in live and live.count('class="back" href="#covers"') == len(blocks), "every book links back to the covers")
 check(sorted(linked) == sorted(p.name for p in (HERE / "books").iterdir()) == sorted(BOOKS), "no missing, extra or hidden books")
 check(sorted(covers) == sorted(p.name for p in (HERE / "covers").iterdir()), "no missing or extra covers")
 versions = re.findall(r'APP_VERSION = "([\d.]+)"', page) + re.findall(r"version ([\d.]+)</p>", live)
