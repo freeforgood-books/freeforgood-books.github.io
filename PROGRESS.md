@@ -48,10 +48,10 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 - **Live version:** 1.4.0, released Dec 29, 2026: the plain paper reader. The owner saw a private preview and said yes.
 - **Before that:** 1.3.0, released Dec 29, 2026: the books can be read on the page. The owner saw a private preview, including the one script on the reading pages, and said yes.
 - **Before that:** 1.2.0, released Dec 28, 2026: A Practical Stoic Guide joins the shelf, five books in all. The owner saw the page at phone and laptop size, light and dark, with the book list, and said yes. The release, accessibility and security checks all passed. The other four books are unchanged.
-- **Confirmed after the push (Dec 29, 2026):** the v1.4.0 tag is on the release commit, the files on GitHub match the tested ones byte for byte, and in a cloud browser the live self-test passes all 57 checks.
-- **Open:** the owner running `/selftest.html` on an iPhone, and trying the five downloads on the live page.
+- **Confirmed after the push (Dec 29, 2026):** the v1.4.0 tag is on the release commit, the files on GitHub match the tested ones byte for byte, and in a cloud browser the live self-test passes all 57 checks. The owner ran it on a real iPhone the same day, and it passed all 57 there too.
+- **Open:** trying the five downloads on the live page.
 - **Monthly security sweep:** this repo isn't in it yet. The owner has been asked.
-- **Not checked:** a real iPhone, Kindle or Android phone, and a real screen reader.
+- **Not checked:** a Kindle or Android phone, and a real screen reader. On the iPhone, only the self-test has been run.
 
 ## Next up
 
@@ -59,8 +59,6 @@ Check 1.4.0 on the live page. Done when:
 - Each book on the shelf opens and reads in the browser, on a phone and a laptop, light and dark.
 - The Continue button goes back to the same words, and Aa changes the text size, on both.
 - Every download still works, and every reading page shows the book's credits and sharing terms.
-
-Then the owner runs the self-test on an iPhone, on the live page.
 
 Also left from 1.2.0:
 - Each file downloaded from the live page is identical to the owner's finished EPUB. (The files on GitHub already match.)
