@@ -36,6 +36,7 @@ Where things live: the page is `index.html` and `style.css`. Steps are in `how-t
 ## Where things stand
 
 - **Version:** 1.2.0, released Dec 28, 2026: A Practical Stoic Guide joins the shelf, five books in all. The owner saw the page at phone and laptop size, light and dark, with the book list, and said yes. The release, accessibility and security checks all passed. The other four books are unchanged.
+- **Confirmed after the push (Dec 28, 2026):** the v1.2.0 tag is on the release commit, the files on GitHub match the tested ones byte for byte, and the live page shows 1.2.0 with all five books in a cloud browser.
 - **Open:** trying the five downloads on the live page.
 - **Monthly security sweep:** this repo isn't in it yet. The owner has been asked.
 - **Not checked:** a real iPhone, Kindle or Android phone, and a real screen reader.
