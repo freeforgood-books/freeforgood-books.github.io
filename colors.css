@@ -1,0 +1,43 @@
+/* Lettering and colors, shared by the shelf (style.css) and the reader (reader.css). */
+
+@font-face { font-family: Marcellus; font-weight: 400; font-display: swap; src: url(fonts/marcellus-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2"); }
+
+/* ---- page colors ---- */
+:root {
+  color-scheme: light dark;
+  --gutter: min(1.6rem, 7vw);
+  --sky: #d3e4fb;
+  --sky-low: #fdeee2;
+  --page: #ffffff;
+  --text: #1a1d3a;
+  --focus: #1a1d3a;
+  --shadow: rgb(26 29 58 / .28);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky: #0d1130;
+    --sky-low: #38296a;
+    --page: #0d1130;
+    --text: #f1f0fb;
+    --focus: #f1f0fb;
+    --shadow: rgb(0 0 0 / .45);
+  }
+}
+
+/* ---- book colors ----
+   ground, words, title, button, button words; then the edge shape and its height.
+   A book with no color name of its own gets the navy and gold set. */
+.book     { --ground: #e3eafb; --ink: #14213d; --title: #1d3f94; --btn: #1d3f94; --btn-ink: #ffffff; --edge: url(edges/hills.svg); --side: url(edges/hills-side.svg); --edge-h: 48px; }
+.lotus    { --ground: #ffe3e1; --ink: #4d0a1b; --title: #a3152f; --btn: #8f1229; --btn-ink: #ffffff; --edge: url(edges/petals.svg); --side: url(edges/petals-side.svg); --edge-h: 34px; }
+.psalms   { --ground: #e8e2fc; --ink: #24124f; --title: #4a22a8; --btn: #40209a; --btn-ink: #ffffff; }
+.gospels  { --ground: #d5efec; --ink: #06333b; --title: #0a5b66; --btn: #0a4f59; --btn-ink: #ffffff; --edge: url(edges/waves.svg); --side: url(edges/waves-side.svg); --edge-h: 32px; }
+.religions { --ground: #ffe7ad; --ink: #33203a; --title: #7a3200; --btn: #33203a; --btn-ink: #ffd67a; --edge: url(edges/beads.svg); --side: url(edges/beads-side.svg); --edge-h: 20px; }
+@media (prefers-color-scheme: dark) {
+  .book     { --ground: #14224a; --ink: #edf0fa; --title: #e9bf5b; --btn: #e9bf5b; --btn-ink: #10204a; }
+  .lotus    { --ground: #4b0b19; --ink: #ffe9e4; --title: #ffc98a; --btn: #ffc98a; --btn-ink: #4b0b19; }
+  .psalms   { --ground: #1f1250; --ink: #efeaff; --title: #cdbcff; --btn: #cdbcff; --btn-ink: #1f1250; }
+  .gospels  { --ground: #06343c; --ink: #e2f6f3; --title: #ffc58c; --btn: #ffc58c; --btn-ink: #06343c; }
+  .religions { --ground: #33203a; --ink: #fff0cf; --title: #ffc540; --btn: #ffc540; --btn-ink: #33203a; }
+}

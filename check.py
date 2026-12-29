@@ -1,7 +1,9 @@
 """Checks that the shelf agrees with itself: page, books, covers, sizes, versions and fingerprints.
 Usage: python3 check.py   (changes nothing; exits 1 if anything fails)"""
-import hashlib, re, sys, zipfile
+import hashlib, html, posixpath, re, sys, zipfile
+from html.parser import HTMLParser
 from pathlib import Path
+import build_reader
 
 HERE = Path(__file__).resolve().parent
 # SHA-256 of each finished EPUB, exactly as the owner delivered it
@@ -15,7 +17,7 @@ BOOKS = {
 
 page = (HERE / "index.html").read_text(encoding="utf-8")
 live = re.sub(r"<!--.*?-->", "", page, flags=re.S)
-css = (HERE / "style.css").read_text(encoding="utf-8")
+css = "".join((HERE / f).read_text(encoding="utf-8") for f in ("colors.css", "style.css", "reader.css"))
 fails = []
 
 def check(ok, what):
@@ -46,6 +48,8 @@ for b in blocks:
     check(f"EPUB, {len(data) / 1e6:.1f} MB" in b, f"{title}: size on the page is right")
     check(f'<span class="vh">{title}</span>' in b and len(alt) > 20, f"{title}: button name and cover description")
     check('class="terms"><strong>Free to share' in b, f"{title}: sharing terms shown")
+    here = re.search(r'id="([a-z]+)"', b).group(1)
+    check(f'<a class="read" href="read/{here}/">Read here <span class="vh">{title}</span></a>' in b, f"{title}: opens in the reader")
     check(("not to sell" in opf) == ("not to sell" in b), f"{title}: selling rule matches the book")
 
 wall = re.search(r'<ul class="wall".*?</ul>', live, flags=re.S).group(0)
@@ -62,5 +66,86 @@ check("<script" not in live.lower() and not re.search(r"\son\w+=", live), "no sc
 loads = re.findall(r'(?:src|srcset)="([^"]+)"', live) + re.findall(r'<link [^>]*href="([^"]+)"', live) + re.findall(r"url\(([^)]+)\)", css)
 check(loads and not any("//" in u or u.startswith("data:") for u in loads) and "@import" not in css, "nothing loads from another site")
 check(all((HERE / u).is_file() for u in loads), "every file the page loads exists")
+
+
+# ---- the reader ----
+class Reader(HTMLParser):
+    """The words inside <h1> and <article>, plus every id, link, picture, stylesheet and tag on a page."""
+    def __init__(self):
+        super().__init__()
+        self.words, self.ids, self.links, self.files, self.scripts, self.tags, self.attrs, self.keep = [], [], [], [], [], set(), set(), 0
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        self.tags.add(tag)
+        self.attrs.update(a)
+        self.keep += tag in ("h1", "article")
+        self.ids += [a["id"]] if "id" in a else []
+        self.links += [a["href"]] if tag == "a" else []
+        self.scripts += [a.get("src")] if tag == "script" else []
+        self.files += [a["src"]] if "src" in a else [a["href"]] if tag == "link" else []
+    def handle_endtag(self, tag):
+        self.keep -= tag in ("h1", "article")
+    def handle_data(self, data):
+        if self.keep:
+            self.words.append(data)
+
+
+def squash(text):
+    return re.sub(r"\s+", "", text)
+
+
+read = HERE / "read"
+check(not build_reader.stale(build_reader.build()), "reader pages match a fresh build (python3 build_reader.py)")
+pages = {}
+for p in sorted(read.rglob("*.html")):
+    pages[p] = Reader()
+    pages[p].feed(p.read_text(encoding="utf-8"))
+for b, (here, _, title) in zip(blocks, shown):
+    folder = read / here
+    mine = {p: r for p, r in pages.items() if p.parent == folder}
+    # The book's words, read straight from the EPUB without the builder's code
+    with zipfile.ZipFile(HERE / "books" / re.search(r'href="books/([^"]+)"', b).group(1)) as z:
+        texts = [z.read(n).decode("utf-8") for n in sorted(z.namelist()) if re.fullmatch(r"EPUB/text/ch\d+\.xhtml", n)]
+    want = [squash(html.unescape(re.sub(r"<[^>]+>", "", t[t.index("<body"):]))) for t in texts]
+    got = [squash("".join(r.words)) for p, r in mine.items() if p.name != "index.html"]
+    skipped = [w for w in want if w not in got]
+    check(len(got) == len(set(got)) and set(got) <= set(want) and all(w.startswith(squash(title)) and len(w) < 400 for w in skipped) and len(skipped) <= 1,
+          f"{title}: all {len(got)} chapters are word for word the EPUB's")
+    at = folder / "index.html"
+    contents = [h for h in pages[at].links if re.fullmatch(r"[a-z0-9-]+\.html", h)] if at in pages else []
+    check([squash("".join(pages[folder / h].words)) for h in contents[1:len(got) + 1]] == [w for w in want if w not in skipped], f"{title}: contents list every chapter, in order")
+    terms = re.search(r'<p class="terms">(.*?)</p>', b).group(1)
+    raw = {p: p.read_text(encoding="utf-8") for p in mine}
+    check(mine and all('<section class="credits"' in t and f"<p>{terms}</p>" in t and 'href="copyright-and-credits.html">Full copyright and credits' in t
+              and "No scholar or other human expert has reviewed it" in t for t in raw.values()), f"{title}: credits and sharing terms on all {len(raw)} pages")
+# The reading pages have the shelf's lock, plus this site's own script files and nothing else
+lock = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', page).group(1)
+check("script-src 'none'" in lock, "the shelf itself allows no scripts")
+lock = lock.replace("script-src 'none'", "script-src 'self'")
+check({p.name for p in read.iterdir()} == {s[0] for s in shown}, "the reader holds only books on the shelf")
+check(all(f'content="{lock}"' in p.read_text(encoding="utf-8") for p in pages), f"the privacy lock is on all {len(pages)} reader pages")
+check(not any(r.tags & {"style", "iframe", "form", "object", "embed", "base"} or any(a.startswith("on") or a == "style" for a in r.attrs) for r in pages.values()), "no forms, frames or code inside the reader's tags")
+check(all(r.scripts == ["../../reader.js"] for r in pages.values()), "each reader page runs reader.js and nothing else")
+selftest = (HERE / "selftest.html").read_text(encoding="utf-8")
+check(f'content="{lock}"' in selftest and re.findall(r"<script[^>]*>", selftest) == ['<script src="reader.js">', '<script src="selftest.js" defer>'], "the self-test page has the same lock and only its own scripts")
+reach = r"innerHTML|outerHTML|insertAdjacent|document\.write|\beval\b|Function\(|fetch|XMLHttp|WebSocket|EventSource|sendBeacon|import|cookie|indexedDB|https?:|localStorage\.clear|new Image|window\.open"
+check(not re.search(reach, (HERE / "reader.js").read_text(encoding="utf-8")), "reader.js can't send, load or build anything from saved data")
+starts = {p: re.search(r'data-page="([^"]*)"', p.read_text(encoding="utf-8")) for p in pages}
+quiet = {"index.html", "copyright-and-credits.html", "glossary.html", "answer-key.html"}
+check(all((m is None) == (p.name in quiet) and (m is None or m.group(1) == p.name) for p, m in starts.items()), "every chapter keeps your place, and look-up pages don't")
+check(not any("//" in f or f.startswith("data:") or not (p.parent / f).is_file() for p, r in pages.items() for f in r.files), "the reader loads only its own files, and all exist")
+check(all(len(r.ids) == len(set(r.ids)) for r in pages.values()), "no repeated anchors")
+broken = []
+for p, r in pages.items():
+    for h in r.links:
+        if re.match(r"https?://", h):
+            continue
+        file, _, anchor = h.partition("#")
+        to = Path(posixpath.normpath((p.parent / file).as_posix())) if file else p
+        to = to / "index.html" if to.is_dir() else to
+        ids = pages[to].ids if to in pages else re.findall(r'id="([^"]+)"', live)
+        if not to.is_file() or (anchor and anchor not in ids):
+            broken.append(f"{p.name} -> {h}")
+check(not broken, "every link inside the reader works" + "".join(f"\n     {b}" for b in broken[:5]))
 print(f"{len(blocks)} books, {len(fails)} failed")
 sys.exit(1 if fails else 0)

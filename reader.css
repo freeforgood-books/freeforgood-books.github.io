@@ -1,0 +1,193 @@
+/* The read-it-here pages. Colors come from colors.css: each book keeps its own on the band, buttons and credits.
+   The words themselves sit on the plain page color, for long reading. */
+
+@font-face { font-family: Alegreya; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/alegreya-latin-400-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: Alegreya; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/alegreya-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-17F, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1B7, U+1C4-1DC, U+1E4-1EB, U+1EE-1EF, U+1FA-21B, U+21E-21F, U+22A-22D, U+230-233, U+237, U+259, U+292, U+2B0, U+2B2, U+2B7-2B9, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+2E1-2E3, U+300-301, U+303-304, U+308-309, U+323, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BD, U+2113, U+A78B-A78C; }
+@font-face { font-family: Alegreya; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/alegreya-latin-400-italic.woff2) format("woff2"); unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: Alegreya; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/alegreya-latin-ext-400-italic.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-17F, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1B7, U+1C4-1DC, U+1E4-1EB, U+1EE-1EF, U+1FA-21B, U+21E-21F, U+22A-22D, U+230-233, U+237, U+259, U+292, U+2B0, U+2B2, U+2B7-2B9, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+2E1-2E3, U+300-301, U+303-304, U+308-309, U+323, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BD, U+2113, U+A78B-A78C; }
+@font-face { font-family: Alegreya; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/alegreya-latin-700-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: Alegreya; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/alegreya-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-17F, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1B7, U+1C4-1DC, U+1E4-1EB, U+1EE-1EF, U+1FA-21B, U+21E-21F, U+22A-22D, U+230-233, U+237, U+259, U+292, U+2B0, U+2B2, U+2B7-2B9, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+2E1-2E3, U+300-301, U+303-304, U+308-309, U+323, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BD, U+2113, U+A78B-A78C; }
+@font-face { font-family: Alegreya; font-style: italic; font-weight: 700; font-display: swap; src: url(fonts/alegreya-latin-700-italic.woff2) format("woff2"); unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: "Cardo Hebrew"; font-display: swap; src: url(fonts/CardoHebrew-Regular.ttf) format("truetype"); }
+@font-face { font-family: "Cardo Greek"; font-display: swap; src: url(fonts/CardoGreek-Regular.ttf) format("truetype"); }
+
+:root { --read: #1a1d3a; }
+@media (prefers-color-scheme: dark) { :root { --read: #dfdfee; } }
+
+/* ---- base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--page); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 4rem; }
+/* On iPhone and iPad, follow the text size picked in Settings */
+@supports (font: -apple-system-body) {
+  @media (hover: none) { html { font: -apple-system-body; } }
+}
+body {
+  container-type: inline-size; /* lets the bar rule below measure the screen in letters */
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+  font-size: 1.19rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+table { overflow-wrap: break-word; }
+h1, h2, h3 { font-family: Marcellus, Optima, Palatino, serif; font-weight: 400; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+
+/* One reading column, with room for a phone's notch on both sides */
+.bar, .band, .jump, article, .turn, .contents, .credits {
+  padding-left: max(var(--gutter), env(safe-area-inset-left), (100% - 36rem) / 2);
+  padding-right: max(var(--gutter), env(safe-area-inset-right), (100% - 36rem) / 2);
+}
+
+/* ---- the bar and the band: the book's own color and edge ---- */
+.bar, .band { background: var(--ground); color: var(--ink); --focus: var(--ink); }
+.bar { display: flex; flex-wrap: wrap; gap: 0 min(1.5rem, 4vw); padding-top: env(safe-area-inset-top); }
+.bar a { display: flex; align-items: center; min-width: 44px; min-height: 44px; font-weight: 700; }
+button { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; border-radius: 3px; min-height: 44px; min-width: 44px; padding: 0 .5rem; cursor: pointer; }
+#r-aa { font-family: Marcellus, Optima, Palatino, serif; font-size: 1.35rem; margin-left: auto; margin-right: -.5rem; }
+#r-aa[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--btn); }
+/* The text size panel opens under the bar's links */
+.size { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; padding: .25rem 0 .75rem; }
+.size button { box-shadow: inset 0 0 0 2px var(--btn); padding: 0 1rem; }
+.size button[aria-disabled="true"] { box-shadow: none; font-weight: 400; cursor: default; }
+#r-now { min-width: 3.2em; text-align: center; font-variant-numeric: lining-nums; }
+/* Stays at the top while reading, unless the screen is short or the text is very large */
+@media (min-height: 30rem) {
+  @container (min-width: 15.5em) { .bar { position: sticky; top: 0; z-index: 2; } }
+}
+.band { position: relative; padding-top: 1.75rem; padding-bottom: calc(var(--edge-h) + 1.5rem); }
+.band::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: var(--edge-h);
+  background: var(--page);
+  -webkit-mask: var(--edge) 50% 100% / auto 100% repeat-x;
+  mask: var(--edge) 50% 100% / auto 100% repeat-x;
+  clip-path: inset(1px 0 0);
+}
+h1 { color: var(--title); font-size: clamp(2.1rem, 1.5rem + 3.2vw, 3.25rem); line-height: 1.08; letter-spacing: -.015em; margin-top: .3rem; }
+
+/* ---- a book's opening page ---- */
+.open { display: grid; gap: 1.5rem; }
+.open img { display: block; width: min(11rem, 60%); height: auto; border-radius: 3px; box-shadow: 0 8px 20px var(--shadow); }
+.open h1 { margin: 0; }
+.open .sub { font-family: Marcellus, Optima, Palatino, serif; font-size: 1.3rem; line-height: 1.25; margin: .5rem 0 .75rem; text-wrap: balance; }
+.buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.buttons a { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .6rem; min-height: 52px; padding: .5rem 1.1rem; border-radius: 3px; font-weight: 700; text-decoration: none; }
+.buttons small { font-weight: 400; font-size: 1.05rem; }
+.go, .next { background: var(--btn); color: var(--btn-ink); }
+.get, .has-place .start { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--btn); }
+#r-saved { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; margin-top: .75rem; }
+#r-forget { padding: 0; text-decoration: underline; text-underline-offset: .18em; }
+.buttons a:hover, .turn a:hover { text-decoration: underline; }
+.contents { padding-top: 1.5rem; }
+h2 { font-size: 1.6rem; line-height: 1.2; }
+.contents ul, .jump ul { list-style: none; margin: .5rem 0 0; padding: 0; }
+.contents li + li { border-top: 1px solid color-mix(in srgb, var(--text) 25%, transparent); }
+.contents li a { display: flex; align-items: center; min-height: 48px; padding: .4rem 0; line-height: 1.3; text-decoration: none; }
+.contents li a:hover { text-decoration: underline; }
+@container (min-width: 28em) {
+  .open { grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; align-items: center; }
+  .open img { width: 100%; }
+}
+
+/* ---- jump list ---- */
+.jump { padding-top: 1rem; }
+.jump summary { display: flex; align-items: center; gap: .6rem; min-height: 44px; width: fit-content; font-weight: 700; cursor: pointer; }
+.jump summary::-webkit-details-marker { display: none; }
+.jump summary::before { content: ""; width: .5em; height: .5em; border: solid; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.jump[open] summary::before { transform: rotate(45deg); }
+.jump ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.jump li a { display: flex; align-items: center; min-width: 44px; min-height: 44px; }
+
+/* ---- the words ----
+   --size is the reader's text size. The column widens to the right with it, so lines keep their length
+   and the words stay lined up under the chapter title. */
+article {
+  container-type: inline-size;
+  padding-right: max(var(--gutter), env(safe-area-inset-right), 100% - max(var(--gutter), env(safe-area-inset-left), (100% - 36rem) / 2) - 36rem * var(--size, 1));
+}
+article { font-family: Alegreya, "Iowan Old Style", Palatino, Georgia, serif; font-size: calc(1.3rem * var(--size, 1)); line-height: 1.55; color: var(--read); padding-top: 1rem; }
+article :is(p, ul, ol, blockquote, figure, table) { margin: 0 0 1em; }
+article h2 { color: var(--title); font-size: calc(1.65rem * var(--size, 1)); margin: 2em 0 .6em; }
+article h3 { color: var(--title); font-size: calc(1.3rem * var(--size, 1)); margin: 1.5em 0 .5em; }
+article > section:first-child > h2 { margin-top: .5em; }
+article :is(ul, ol) { padding-left: 1.4em; }
+article li { margin: .5em 0; }
+article a { overflow-wrap: anywhere; }
+article blockquote { padding-left: 1em; border-left: 3px solid var(--title); }
+article figure img { display: block; width: 100%; height: auto; background: #fff; border-radius: 3px; }
+article figcaption { font-family: "Alegreya Sans", "Gill Sans", sans-serif; font-size: calc(1.1rem * var(--size, 1)); margin-top: .4em; }
+article table { width: 100%; border-collapse: collapse; font-family: "Alegreya Sans", "Gill Sans", sans-serif; font-size: calc(1.1rem * var(--size, 1)); line-height: 1.35; }
+article :is(th, td) { border: 1px solid color-mix(in srgb, var(--read) 55%, transparent); padding: .4em; text-align: left; vertical-align: top; }
+/* When there isn't room, a table becomes one card per row, each cell with its column's name.
+   Wide tables do it on any phone; three-column ones only on tiny screens or with very large text. */
+@container (max-width: 25em) {
+  .wide, .wide :is(tbody, tr, td) { display: block; }
+  .wide thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  article .wide td { border: 0; padding: .15em 0; overflow-wrap: anywhere; }
+  .wide tr { border-top: 1px solid color-mix(in srgb, var(--read) 55%, transparent); padding: .7em 0; }
+  .wide td:first-child { font-family: Marcellus, Optima, Palatino, serif; font-size: calc(1.3rem * var(--size, 1)); }
+  .wide td + td::before { content: attr(data-head) ": "; font-weight: 700; }
+}
+@container (max-width: 13.5em) {
+  .stack, .stack :is(tbody, tr, td) { display: block; }
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  article .stack td { border: 0; padding: .15em 0; overflow-wrap: anywhere; }
+  .stack tr { border-top: 1px solid color-mix(in srgb, var(--read) 55%, transparent); padding: .7em 0; }
+  .stack td:first-child { font-family: Marcellus, Optima, Palatino, serif; font-size: calc(1.3rem * var(--size, 1)); }
+  .stack td + td::before { content: attr(data-head) ": "; font-weight: 700; }
+}
+@container (max-width: 8.5em) { table { overflow-wrap: anywhere; } }
+/* Verse numbers */
+.vn { font-family: "Alegreya Sans", "Gill Sans", sans-serif; font-weight: 700; font-size: .8em; font-variant-numeric: lining-nums; margin-right: .25em; }
+.gospels .vn { vertical-align: super; line-height: 0; margin-right: .1em; }
+/* Poetry: one line each, and a line that wraps is indented */
+.v { margin: .6em 0; }
+.v p, .ptitle p, .verse p, .poem p { margin: 0; }
+.v p { padding-left: 2.8em; text-indent: -1em; }
+.v p:first-child { text-indent: -2.8em; }
+.v p:first-child .vn { display: inline-block; min-width: 2.25em; margin-right: -.24em; text-indent: 0; }
+.ptitle { margin: .4em 0 .8em; }
+.ptitle p { padding-left: 1em; text-indent: -1em; }
+.verse { margin: 1em 0; }
+.verse p { padding-left: 2em; text-indent: -1em; }
+.gospels blockquote { border: 0; }
+.poem { margin: .4em 0; }
+.poem p { padding-left: 1.5em; text-indent: -1.5em; }
+/* Other alphabets */
+.he { font-family: "Cardo Hebrew", "Times New Roman", serif; font-size: 1.05em; }
+.grc { font-family: "Cardo Greek", "Times New Roman", serif; }
+.zh { font-family: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", serif; }
+
+/* ---- previous and next ---- */
+.turn { display: grid; gap: .75rem; padding-top: 2rem; }
+.turn a { display: block; padding: .8rem 1.1rem; border-radius: 3px; font-weight: 700; line-height: 1.25; text-decoration: none; }
+.turn small { display: block; font-weight: 400; font-size: 1.05rem; }
+.previous { box-shadow: inset 0 0 0 2px var(--title); }
+.next { order: -1; }
+@container (min-width: 28em) {
+  .turn { grid-template-columns: 1fr 1fr; }
+  .next { order: 0; grid-column: 2; text-align: right; }
+}
+
+/* ---- credits, on every page ---- */
+.credits { background: var(--ground); color: var(--ink); --focus: var(--ink); margin-top: 3rem; padding-top: 1.75rem; padding-bottom: calc(1.75rem + env(safe-area-inset-bottom)); font-size: 1.1rem; }
+.credits h2 { color: var(--title); font-size: 1.4rem; }
+.credits p { margin-top: .6rem; }
+.credits a { display: inline-flex; align-items: center; min-height: 44px; }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+
+@media print { .bar, #r-saved, .jump, .turn { display: none; } }
+
+/* The self-test page */
+#st-go { min-height: 52px; padding: .5rem 1.1rem; }
+#st-sum { width: 100%; margin-top: .5rem; padding: .75rem; font: 1rem/1.5 ui-monospace, monospace; color: var(--text); background: var(--page); border: 2px solid var(--title); border-radius: 3px; }

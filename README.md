@@ -4,6 +4,8 @@ A small shelf of free ebooks that opens on any phone or computer. No accounts, n
 
 **Open the shelf:** https://freeforgood-books.github.io/
 
+Read each book right on the page, or download it.
+
 The books are written and translated by Claude, an AI made by Anthropic. No scholar or other human expert has reviewed them. Anthropic doesn't run this page.
 
 ## On the shelf
@@ -20,6 +22,7 @@ Each book's full terms and credits are on its "Copyright and credits" page.
 
 ## How to open a book
 
+- **Right here:** tap Read here under any book. You need to be online. Your place and text size are saved on your device only. Safari can forget them after about a week without a visit.
 - **iPhone or iPad:** tap Download, open the Files app, look in Downloads and tap the book. It opens in Apple Books.
 - **Kindle:** in the Kindle app on a phone, share the file to Kindle. Or upload it at amazon.com/sendtokindle.
 - **Android:** open the download with Google Play Books or another reading app.
@@ -29,6 +32,7 @@ Each book's full terms and credits are on its "Copyright and credits" page.
 
 | Version | Date | Browser and device | Result |
 |---|---|---|---|
+| 1.3.0 | Dec 29, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 50 self-test checks at 3 sizes, 80 shelf and reader checks, 27 saved-place checks, the release, accessibility and security checks, every book opened and paged through to the end, and all five downloads identical to the finished books |
 | 1.2.0 | Dec 28, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 48 shelf checks, the release, accessibility and security checks, picking each book at phone size, and all five downloads identical to the finished books |
 | 1.1.0 | Dec 26, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 40 shelf checks, the release, accessibility and security checks, picking each book at phone size, and all four downloads identical to 1.0.0 |
 | 1.0.0 | Dec 26, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 38 shelf checks, the release, accessibility and security checks, and all four downloads identical to the finished books |
@@ -54,13 +58,19 @@ This shelf is for family and friends. Found a mistake? Tell the person who sent 
 | File | What it does |
 |---|---|
 | `index.html` | The page, with one block for each book |
-| `style.css` | Colors and layout |
+| `style.css` | The shelf's layout |
+| `colors.css` | Lettering and each book's colors, shared by the shelf and the reader |
+| `reader.css` | How the reading pages look |
+| `reader.js` | Remembers your place and text size, on the device only |
+| `selftest.html`, `selftest.js` | Checks the reader on a real phone: open `/selftest.html` and tap Run self-test |
+| `read/` | The reading pages, made by `build_reader.py`. Never edited by hand |
+| `build_reader.py` | Makes the reading pages from the EPUBs |
 | `books/` | The EPUB files |
 | `covers/` | One cover picture for each book, used up top and in its scene |
 | `edges/` | The shapes along each scene: petals, hills, waves and beads |
-| `fonts/` | The Marcellus and Alegreya Sans fonts and their license (SIL Open Font License 1.1) |
+| `fonts/` | The Marcellus, Alegreya Sans, Alegreya and Cardo fonts and their license (SIL Open Font License 1.1) |
 | `favicon.png`, `apple-touch-icon.png` | The icons |
-| `check.py` | Checks that the page, books and covers agree |
+| `check.py` | Checks that the page, books, covers and reading pages agree |
 | `how-to-update.md` | How to add a book |
 | `PROGRESS.md` | Where things stand, and why things are the way they are |
 | `CHANGELOG.md` | What changed in each version |

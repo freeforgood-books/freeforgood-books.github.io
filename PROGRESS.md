@@ -2,19 +2,28 @@
 
 ## Brief
 
-A small public bookshelf for family and friends, on GitHub Pages: one page with a cover, title, short description, sharing terms and download button for each book. Address: https://freeforgood-books.github.io/
+A small public bookshelf for family and friends, on GitHub Pages: one page with a cover, title, short description, sharing terms, Read here button and download button for each book, plus reading pages for each book. Address: https://freeforgood-books.github.io/
 
 Ground rules:
-- No accounts, tracking, ads, scripts or outside requests.
+- No accounts, tracking, ads or outside requests. No scripts on the shelf. The reading pages run one small script of our own, `reader.js`, and nothing else.
 - Only finished books made with Claude, and only after the owner has seen the page and said yes.
 - EPUBs go up exactly as delivered.
 - No names or personal details in any file, commit or note. Write "the owner".
 - Work only in this org.
 
-Where things live: the page is `index.html` and `style.css`. Steps are in `how-to-update.md`. The books' fingerprints are in `check.py`.
+Where things live: the shelf is `index.html` and `style.css`. The reading pages are in `read/`, made from the EPUBs by `build_reader.py` and styled by `reader.css`. `reader.js` remembers the place and text size, and `selftest.html` checks it on a real phone. Lettering and colors for both are in `colors.css`. Steps are in `how-to-update.md`. The books' fingerprints are in `check.py`.
 
 ## Decisions
 
+- **Reading pages are plain web pages made ahead of time (1.3.0):** a reader that opens EPUBs in the browser needs a lot of code. So `build_reader.py` turns each chapter into its own page, and the books still open and read with scripts off.
+- **One small script on the reading pages (1.3.0):** the owner asked for a remembered place and a text size button. The lock there is `script-src 'self'`, so only this site's own files can run, and `connect-src 'none'` still means nothing can be sent. `check.py` allows only `reader.js`.
+- **What's saved:** one key, `freeforgoodbooks-v1`, holding the text size and, for each book, the chapter, which paragraph, and how far through it. A paragraph, not a scroll position, so the place survives a new text size or a turned phone. No backup, since losing it costs little. Never rename the key.
+- **When a place is saved:** once you scroll, or tap Next. Opening the credits, glossary or answer key leaves it alone.
+- **The words come from the EPUB, the terms from the shelf's block:** nothing is typed twice. `check.py` compares every chapter with its EPUB, word for word, with its own separate code.
+- **Left out of the reader:** the EPUB's cover page, title page, half-title page and contents. The book's opening page does their job.
+- **Credits on every reading page,** not just the first, since people share links to single chapters.
+- **Reading pages use the plain page color, not the book's:** easier on the eyes over a long read. The book's color is on the bar, top and credits.
+- **Chapter addresses come from chapter titles** (the words before any colon or bracket), so links stay the same if chapters are added.
 - **Name:** "Free for Good Books". The owner picked it.
 - **Look (1.1.0):** the owner asked for three draft looks combined into one clean, elegant page. Covers first, then one scene per book: cover art across the page, the book's own colors, and an edge in its own shape. Light and dark follow the device.
 - **Picking a book is a plain link** to its scene, so it needs no script. `check.py` makes sure the covers up top match the books below.
@@ -24,18 +33,19 @@ Where things live: the page is `index.html` and `style.css`. Steps are in `how-t
 - **Two shape files per edge:** one for the bottom of the picture on phones, and a `-side` one for wide screens.
 - **Credit:** "Written and translated by Claude, an AI". The owner picked it.
 - **Newest first:** a new book goes at the top. The first four are in the order they were started, newest first, since all were finished the same day.
-- **Plain HTML, no scripts:** the safest page is one with no code. It also means a book can be added by hand from a phone.
+- **Plain HTML, no scripts on the shelf:** the safest page is one with no code. It also means a book can be added by hand from a phone.
 - **CSS and fonts in their own files:** this keeps `index.html` short enough to edit on a phone.
 - **No offline mode or install prompt:** the page is a place to download from. The books work offline once saved.
-- **No self-test page:** there's no code to test. `check.py` covers what can go wrong.
+- **Self-test page (1.3.0):** `selftest.html`, now that there's code to check. It uses its own storage key. Nothing on the shelf links to it.
 - **Sharing terms differ on purpose:** they come from each book's source texts. The Lotus Sutra can't be sold.
 - **Waiting books stay off GitHub:** the repo is public, so a file here is published even if the page doesn't show it.
-- **Privacy lock with `script-src 'none'`:** stricter than fingerprints, since no script can run at all.
+- **Privacy lock with `script-src 'none'` on the shelf:** stricter than fingerprints, since no script can run at all.
 - **`.nojekyll`:** GitHub serves the files as they are, with no build step.
 
 ## Where things stand
 
-- **Version:** 1.2.0, released Dec 28, 2026: A Practical Stoic Guide joins the shelf, five books in all. The owner saw the page at phone and laptop size, light and dark, with the book list, and said yes. The release, accessibility and security checks all passed. The other four books are unchanged.
+- **Live version:** 1.3.0, released Dec 29, 2026: the books can be read on the page. The owner saw a private preview, including the one script on the reading pages, and said yes.
+- **Before that:** 1.2.0, released Dec 28, 2026: A Practical Stoic Guide joins the shelf, five books in all. The owner saw the page at phone and laptop size, light and dark, with the book list, and said yes. The release, accessibility and security checks all passed. The other four books are unchanged.
 - **Confirmed after the push (Dec 28, 2026):** the v1.2.0 tag is on the release commit, the files on GitHub match the tested ones byte for byte, and the live page shows 1.2.0 with all five books in a cloud browser.
 - **Open:** trying the five downloads on the live page.
 - **Monthly security sweep:** this repo isn't in it yet. The owner has been asked.
@@ -43,7 +53,14 @@ Where things live: the page is `index.html` and `style.css`. Steps are in `how-t
 
 ## Next up
 
-Finish 1.2.0. Left to check:
+Check 1.3.0 on the live page. Done when:
+- Each book on the shelf opens and reads in the browser, on a phone and a laptop, light and dark.
+- The Continue button goes back to the same words, and Aa changes the text size, on both.
+- Every download still works, and every reading page shows the book's credits and sharing terms.
+
+Then the owner runs the self-test on an iPhone, on the live page.
+
+Also left from 1.2.0:
 - Each file downloaded from the live page is identical to the owner's finished EPUB. (The files on GitHub already match.)
 
-Then: one more book is waiting, and can't go up before January 1, 2027. The owner has it, with its cover and page block ready.
+Then: one more book is waiting, and can't go up before January 1, 2027. The owner has it, with its cover and page block ready. Its block needs a Read here button, and `build_reader.py` has to run after its files are in.

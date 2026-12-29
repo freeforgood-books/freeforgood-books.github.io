@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 (Dec 29, 2026)
+
+Read the books right on the shelf. Every book has a new Read here button that opens it in the browser, with its cover, a contents list, and Next and Previous at the end of each chapter. Long chapters have a Sections list for jumping to a psalm or a chapter. The book remembers your place, with a Continue button to go back to it and a Forget it button to clear it. The Aa button makes the words bigger or smaller, in every book. Both are saved on your device only. Each book keeps its own colors, light or dark. Its credits and sharing terms are at the bottom of every page. The downloads are still there, and the EPUBs, their file names and their sharing terms are unchanged.
+
+Tested: Chrome on Linux, headless, on a local copy (Dec 29, 2026). The self-test passed all 50 checks at 3 sizes, and caught 5 of 5 bugs planted in the script. `check.py` passed all 80 checks, including every chapter of all five books matching its EPUB word for word (its reader checks caught 10 of 10 planted mistakes on Dec 28). The release check passed. The accessibility checker found nothing on all 94 pages, at 4 sizes in light and dark, or with the text size panel open. By hand: every book opened from the shelf and paged through to the end at phone size, the five downloads from the reader identical to their files, and 27 checks of the saved place, including turning the phone, reloading, changing the text size, blocked storage, damaged saves and scripts turned off. Color pairs for all five books (lowest 6.4 to 1), text at 200% and wider text spacing on every page at 8 sizes, and keyboard order and focus rings. No outside requests or personal details. Not yet tested: a real iPhone, Kindle or Android phone, or a screen reader.
+
 ## 1.2.0 (Dec 28, 2026)
 
 One new book at the top: A Practical Stoic Guide, a beginner's guide to Stoicism with short exercises. It uses the shelf's navy and gold colors. On wide screens the covers are slightly smaller, so all five fit in one row. The other four books, their file names and their sharing terms are unchanged.
