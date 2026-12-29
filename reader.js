@@ -1,4 +1,4 @@
-/* Remembers your place in each book, and your text size. Used only by the reading pages in read/ and selftest.html.
+/* Remembers your place in each book, your text size, and a dark page if you pick one. Used only by the reading pages in read/ and selftest.html.
    Everything stays in this browser, under one key. Nothing is sent anywhere: the page's privacy lock blocks it.
    Without this script the pages still work. They just don't remember. */
 "use strict";
@@ -12,9 +12,10 @@ const Reader = (() => {
   // ---- saving ----
   /** Only what this script knows, with every value checked. Anything damaged or unknown is left out. */
   function tidy(raw) {
-    const clean = { v: 1, size: 100, books: {} };
+    const clean = { v: 1, size: 100, dark: false, books: {} };
     if (!raw || typeof raw !== "object") return clean;
     if (SIZES.includes(raw.size)) clean.size = raw.size;
+    clean.dark = raw.dark === true;
     const books = raw.books && typeof raw.books === "object" ? raw.books : {};
     for (const id of Object.keys(books).slice(0, 200)) {
       const b = books[id];
@@ -61,6 +62,14 @@ const Reader = (() => {
     scrollTo({ top: start ? 0 : scrollY + r.top + place.part * r.height - topEdge() - 1, behavior: "instant" });
   }
 
+  // ---- page color: paper unless the reader picks dark, whatever the device is set to ----
+  function showDark(dark) {
+    document.documentElement.dataset.paper = dark ? "dark" : "light";
+    if (!byId("r-dark")) return;
+    byId("r-dark").setAttribute("aria-pressed", dark);
+    byId("r-light").setAttribute("aria-pressed", !dark);
+  }
+
   // ---- text size ----
   function showSize(size) {
     document.documentElement.style.setProperty("--size", size / 100);
@@ -82,6 +91,12 @@ const Reader = (() => {
       if (place) goTo(place);
       byId("r-unsaved").hidden = change((s) => { s.size = size; });
     };
+    const paint = (dark) => {
+      showDark(dark);
+      byId("r-unsaved").hidden = change((s) => { s.dark = dark; });
+    };
+    byId("r-light").addEventListener("click", () => paint(false));
+    byId("r-dark").addEventListener("click", () => paint(true));
     const open = (yes) => { panel.hidden = !yes; button.setAttribute("aria-expanded", yes); };
     button.addEventListener("click", () => open(panel.hidden));
     byId("r-smaller").addEventListener("click", () => step(-1));
@@ -92,6 +107,7 @@ const Reader = (() => {
       open(false);
     });
     showSize(size);
+    showDark(load().dark);
     button.hidden = false;
   }
 
@@ -164,7 +180,7 @@ const Reader = (() => {
       byId("r-told").textContent = done ? "Forgotten." : "This browser wouldn’t forget it. Try again.";
       if (done) document.querySelector(".start").focus();
     });
-    addEventListener("pageshow", show); // also when coming Back to this page
+    addEventListener("pageshow", () => { show(); showDark(load().dark); }); // also when coming Back to this page
     show();
   }
 
@@ -175,7 +191,9 @@ const Reader = (() => {
     else if (page) setUpChapter(book, page);
   }
 
-  showSize(load().size); // before the words are drawn, so they don't jump
+  // Before the words are drawn, so nothing jumps or flashes
+  showSize(load().size);
+  showDark(load().dark);
   if (document.documentElement.dataset.key === undefined) document.addEventListener("DOMContentLoaded", setUp);
-  return { KEY, SIZES, tidy, load, change, whereNow, goTo, showSize, setUp };
+  return { KEY, SIZES, tidy, load, change, whereNow, goTo, showSize, showDark, setUp };
 })();

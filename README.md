@@ -22,7 +22,7 @@ Each book's full terms and credits are on its "Copyright and credits" page.
 
 ## How to open a book
 
-- **Right here:** tap Read here under any book. You need to be online. Your place and text size are saved on your device only. Safari can forget them after about a week without a visit.
+- **Right here:** tap Read here under any book. You need to be online. Your place, text size and page color are saved on your device only. Safari can forget them after about a week without a visit.
 - **iPhone or iPad:** tap Download, open the Files app, look in Downloads and tap the book. It opens in Apple Books.
 - **Kindle:** in the Kindle app on a phone, share the file to Kindle. Or upload it at amazon.com/sendtokindle.
 - **Android:** open the download with Google Play Books or another reading app.
@@ -32,6 +32,7 @@ Each book's full terms and credits are on its "Copyright and credits" page.
 
 | Version | Date | Browser and device | Result |
 |---|---|---|---|
+| 1.4.0 | Dec 29, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 57 self-test checks at 3 sizes, 80 shelf and reader checks, 27 saved-place checks, 8 page color checks, and the release, accessibility and security checks |
 | 1.3.0 | Dec 29, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 50 self-test checks at 3 sizes, 80 shelf and reader checks, 27 saved-place checks, the release, accessibility and security checks, every book opened and paged through to the end, and all five downloads identical to the finished books |
 | 1.2.0 | Dec 28, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 48 shelf checks, the release, accessibility and security checks, picking each book at phone size, and all five downloads identical to the finished books |
 | 1.1.0 | Dec 26, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 40 shelf checks, the release, accessibility and security checks, picking each book at phone size, and all four downloads identical to 1.0.0 |
@@ -59,9 +60,9 @@ This shelf is for family and friends. Found a mistake? Tell the person who sent 
 |---|---|
 | `index.html` | The page, with one block for each book |
 | `style.css` | The shelf's layout |
-| `colors.css` | Lettering and each book's colors, shared by the shelf and the reader |
+| `colors.css` | The shelf's lettering and each book's colors. The reader uses only its lettering and spacing |
 | `reader.css` | How the reading pages look |
-| `reader.js` | Remembers your place and text size, on the device only |
+| `reader.js` | Remembers your place, text size and page color, on the device only |
 | `selftest.html`, `selftest.js` | Checks the reader on a real phone: open `/selftest.html` and tap Run self-test |
 | `read/` | The reading pages, made by `build_reader.py`. Never edited by hand |
 | `build_reader.py` | Makes the reading pages from the EPUBs |

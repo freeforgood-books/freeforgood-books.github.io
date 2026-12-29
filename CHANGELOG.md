@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 (Dec 29, 2026)
+
+A simpler reader. Every reading page is now plain paper: black letters on off-white, with one book typeface, a small bar on top and quiet credits at the bottom. It stays light even when your device is dark. For a dark page, tap Aa and pick Dark, and it's remembered on your device only. Places and text sizes saved before carry over.
+
+Tested: Chrome on Linux, headless, on a local copy (Dec 29, 2026). The self-test passed all 57 checks at 3 sizes. `check.py` passed all 80 checks, including every chapter matching its EPUB word for word. The release check passed with no leads. The accessibility checker found nothing on all 94 pages, at 4 sizes, or on 3 chapters with the dark page on. By hand: every book opened and paged through to the end, the five downloads identical, 27 checks of the saved place, 8 of the page color and of saves made by 1.3.0, text at 200% and wider spacing on every page at 8 sizes, and keyboard order and focus rings. Not yet tested: a real iPhone, Kindle or Android phone, or a screen reader.
+
 ## 1.3.0 (Dec 29, 2026)
 
 Read the books right on the shelf. Every book has a new Read here button that opens it in the browser, with its cover, a contents list, and Next and Previous at the end of each chapter. Long chapters have a Sections list for jumping to a psalm or a chapter. The book remembers your place, with a Continue button to go back to it and a Forget it button to clear it. The Aa button makes the words bigger or smaller, in every book. Both are saved on your device only. Each book keeps its own colors, light or dark. Its credits and sharing terms are at the bottom of every page. The downloads are still there, and the EPUBs, their file names and their sharing terms are unchanged.

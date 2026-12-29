@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>Sources and notes · World Religions</title>
 <link rel="icon" href="../../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -14,16 +14,22 @@
 <link rel="stylesheet" href="../../reader.css">
 <script src="../../reader.js"></script>
 </head>
-<body class="book religions" data-book="religions" data-page="sources-and-notes.html">
+<body data-book="religions" data-page="sources-and-notes.html">
 <nav class="bar" aria-label="Book">
 <a href="../../#covers">Shelf</a>
 <a href="./">Contents</a>
-<button type="button" id="r-aa" aria-label="Aa, text size" aria-expanded="false" aria-controls="r-size" hidden>Aa</button>
-<div class="size" id="r-size" role="group" aria-label="Text size" hidden>
+<button type="button" id="r-aa" aria-label="Aa, text size and page color" aria-expanded="false" aria-controls="r-size" hidden>Aa</button>
+<div class="size" id="r-size" role="group" aria-label="Text size and page color" hidden>
+<div>
 <button type="button" id="r-smaller">Smaller</button>
 <span id="r-now" role="status">100%</span>
 <button type="button" id="r-larger">Larger</button>
-<span id="r-unsaved" role="status" hidden>This browser isn’t saving your size.</span>
+</div>
+<div>
+<button type="button" id="r-light" aria-pressed="true">Light</button>
+<button type="button" id="r-dark" aria-pressed="false">Dark</button>
+</div>
+<p id="r-unsaved" role="status" hidden>This browser isn’t saving your choice.</p>
 </div>
 </nav>
 <main>

@@ -73,7 +73,7 @@ Capital letters matter: `Book.epub` and `book.epub` are different files here.
 1. Edit, then raise the version: the APP_VERSION comment and the footer in `index.html`, the APP_VERSION comment in `selftest.html`, and the newest entry in `CHANGELOG.md`.
 2. Give a new book its Read here button (copy the line from another block), then run `python3 build_reader.py`. It stops if a book has anything it doesn't know. Run it again after any change to a book's block. Never edit `read/` by hand.
 3. Run `python3 check.py`. Add a new book's SHA-256 to its list only after matching it to the owner's file.
-4. Run the owner's release check, with `selftest.html` as the extra page (no `--click`, since the shelf has no buttons to press), and the accessibility checker on every page in `read/`, plus one chapter with `--click '#r-aa'` for the text size panel, then the accessibility and security reviews. Every line should pass.
+4. Run the owner's release check, with `selftest.html` as the extra page (no `--click`, since the shelf has no buttons to press), and the accessibility checker on every page in `read/`, plus one chapter with `--click '#r-aa'` for the settings panel, and once more adding `--click '#r-dark'` for the dark page, then the accessibility and security reviews. Every line should pass.
 5. Take before and after screenshots at phone and desktop size, light and dark.
 6. Update the README (book table and Tested on), `CHANGELOG.md` and `PROGRESS.md`.
 7. Show the owner the page and the book list. Wait for a yes.

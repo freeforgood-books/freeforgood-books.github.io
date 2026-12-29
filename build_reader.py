@@ -23,12 +23,18 @@ CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self';
 # Pages people look things up in, so opening one doesn't move their place in the book
 LOOK_UP = {"Copyright and credits", "Glossary", "Answer key"}
 esc = html.escape
-SIZE = """<button type="button" id="r-aa" aria-label="Aa, text size" aria-expanded="false" aria-controls="r-size" hidden>Aa</button>
-<div class="size" id="r-size" role="group" aria-label="Text size" hidden>
+SIZE = """<button type="button" id="r-aa" aria-label="Aa, text size and page color" aria-expanded="false" aria-controls="r-size" hidden>Aa</button>
+<div class="size" id="r-size" role="group" aria-label="Text size and page color" hidden>
+<div>
 <button type="button" id="r-smaller">Smaller</button>
 <span id="r-now" role="status">100%</span>
 <button type="button" id="r-larger">Larger</button>
-<span id="r-unsaved" role="status" hidden>This browser isn’t saving your size.</span>
+</div>
+<div>
+<button type="button" id="r-light" aria-pressed="true">Light</button>
+<button type="button" id="r-dark" aria-pressed="false">Dark</button>
+</div>
+<p id="r-unsaved" role="status" hidden>This browser isn’t saving your choice.</p>
 </div>"""
 
 
@@ -162,7 +168,7 @@ def shell(book, title, bar, main, page=""):
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>{title}</title>
 <link rel="icon" href="../../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -170,7 +176,7 @@ def shell(book, title, bar, main, page=""):
 <link rel="stylesheet" href="../../reader.css">
 <script src="../../reader.js"></script>
 </head>
-<body class="book {book['id']}" data-book="{book['id']}"{f' data-page="{page}"' if page else ""}>
+<body data-book="{book['id']}"{f' data-page="{page}"' if page else ""}>
 <nav class="bar" aria-label="Book">
 {bar}
 </nav>

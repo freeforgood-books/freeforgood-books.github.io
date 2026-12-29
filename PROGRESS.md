@@ -11,18 +11,19 @@ Ground rules:
 - No names or personal details in any file, commit or note. Write "the owner".
 - Work only in this org.
 
-Where things live: the shelf is `index.html` and `style.css`. The reading pages are in `read/`, made from the EPUBs by `build_reader.py` and styled by `reader.css`. `reader.js` remembers the place and text size, and `selftest.html` checks it on a real phone. Lettering and colors for both are in `colors.css`. Steps are in `how-to-update.md`. The books' fingerprints are in `check.py`.
+Where things live: the shelf is `index.html` and `style.css`. The reading pages are in `read/`, made from the EPUBs by `build_reader.py` and styled by `reader.css`. `reader.js` remembers the place, text size and page color, and `selftest.html` checks it on a real phone. Shared lettering and the book colors are in `colors.css`. Steps are in `how-to-update.md`. The books' fingerprints are in `check.py`.
 
 ## Decisions
 
 - **Reading pages are plain web pages made ahead of time (1.3.0):** a reader that opens EPUBs in the browser needs a lot of code. So `build_reader.py` turns each chapter into its own page, and the books still open and read with scripts off.
 - **One small script on the reading pages (1.3.0):** the owner asked for a remembered place and a text size button. The lock there is `script-src 'self'`, so only this site's own files can run, and `connect-src 'none'` still means nothing can be sent. `check.py` allows only `reader.js`.
-- **What's saved:** one key, `freeforgoodbooks-v1`, holding the text size and, for each book, the chapter, which paragraph, and how far through it. A paragraph, not a scroll position, so the place survives a new text size or a turned phone. No backup, since losing it costs little. Never rename the key.
+- **What's saved:** one key, `freeforgoodbooks-v1`, holding the text size, the dark choice and, for each book, the chapter, which paragraph, and how far through it. A paragraph, not a scroll position, so the place survives a new text size or a turned phone. No backup, since losing it costs little. Never rename the key.
 - **When a place is saved:** once you scroll, or tap Next. Opening the credits, glossary or answer key leaves it alone.
 - **The words come from the EPUB, the terms from the shelf's block:** nothing is typed twice. `check.py` compares every chapter with its EPUB, word for word, with its own separate code.
 - **Left out of the reader:** the EPUB's cover page, title page, half-title page and contents. The book's opening page does their job.
 - **Credits on every reading page,** not just the first, since people share links to single chapters.
-- **Reading pages use the plain page color, not the book's:** easier on the eyes over a long read. The book's color is on the bar, top and credits.
+- **Reading pages are plain paper (1.4.0):** the owner asked for a simpler e-reader look, black on off-white, for the chapters and each book's opening page. No book colors, shapes or color band there. The shelf keeps its colors. The reader's own colors are at the top of `reader.css`.
+- **The reader stays light on a dark device (1.4.0):** the owner's pick. Dark is a choice under Aa, saved as `dark` in the same key.
 - **Chapter addresses come from chapter titles** (the words before any colon or bracket), so links stay the same if chapters are added.
 - **Name:** "Free for Good Books". The owner picked it.
 - **Look (1.1.0):** the owner asked for three draft looks combined into one clean, elegant page. Covers first, then one scene per book: cover art across the page, the book's own colors, and an edge in its own shape. Light and dark follow the device.
@@ -44,7 +45,8 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 
 ## Where things stand
 
-- **Live version:** 1.3.0, released Dec 29, 2026: the books can be read on the page. The owner saw a private preview, including the one script on the reading pages, and said yes.
+- **Live version:** 1.4.0, released Dec 29, 2026: the plain paper reader. The owner saw a private preview and said yes.
+- **Before that:** 1.3.0, released Dec 29, 2026: the books can be read on the page. The owner saw a private preview, including the one script on the reading pages, and said yes.
 - **Before that:** 1.2.0, released Dec 28, 2026: A Practical Stoic Guide joins the shelf, five books in all. The owner saw the page at phone and laptop size, light and dark, with the book list, and said yes. The release, accessibility and security checks all passed. The other four books are unchanged.
 - **Confirmed after the push (Dec 29, 2026):** the v1.3.0 tag is on the release commit, the files on GitHub match the tested ones byte for byte, and in a cloud browser the live page shows 1.3.0, a chapter opens, and the live self-test passes all 50 checks.
 - **Open:** the owner running `/selftest.html` on an iPhone, and trying the five downloads on the live page.
@@ -53,7 +55,7 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 
 ## Next up
 
-Check 1.3.0 on the live page. Done when:
+Check 1.4.0 on the live page. Done when:
 - Each book on the shelf opens and reads in the browser, on a phone and a laptop, light and dark.
 - The Continue button goes back to the same words, and Aa changes the text size, on both.
 - Every download still works, and every reading page shows the book's credits and sharing terms.

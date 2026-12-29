@@ -33,7 +33,7 @@
   const clone = (x) => JSON.parse(JSON.stringify(x));
 
   async function run() {
-    const { KEY, SIZES, tidy, load, change, whereNow, goTo, showSize } = Reader;
+    const { KEY, SIZES, tidy, load, change, whereNow, goTo, showSize, showDark } = Reader;
     results.length = 0;
     const others = Object.keys(localStorage).filter((k) => k !== KEY).map((k) => [k, localStorage.getItem(k)]);
     localStorage.removeItem(KEY);
@@ -59,7 +59,10 @@
     for (const [name, wrong] of bad) check(!tidy({ books: { test: { ...good, ...wrong } } }).books.test, "ignores " + name);
     check(tidy({ size: 101 }).size === 100 && tidy({ size: "125" }).size === 100, "ignores an unknown text size");
     check(tidy({ books: JSON.parse('{"__proto__": {"page": "a.html", "block": 1, "part": 0}}') }).books.page === undefined && {}.page === undefined, "ignores a booby-trapped save");
-    check(JSON.stringify(tidy(clone({ v: 1, size: 150, books: { test: good } }))) === JSON.stringify({ v: 1, size: 150, books: { test: good } }), "keeps a good save as it is");
+    check(JSON.stringify(tidy(clone({ v: 1, size: 150, dark: true, books: { test: good } }))) === JSON.stringify({ v: 1, size: 150, dark: true, books: { test: good } }), "keeps a good save as it is");
+    const older = tidy(clone({ v: 1, size: 150, books: { test: good } })); // saved by version 1.3.0
+    check(older.size === 150 && older.books.test && older.dark === false, "keeps a save from before the dark choice");
+    check(tidy({ dark: "yes" }).dark === false, "ignores a damaged dark choice");
     localStorage.removeItem(KEY);
 
     // Your place, at every text size, and from one size to another
@@ -102,6 +105,20 @@
     check($("r-now").textContent === "200%" && $("r-larger").getAttribute("aria-disabled") === "true", "stops at 200%");
     for (let i = 0; i < 12; i++) $("r-smaller").click();
     check($("r-now").textContent === "80%" && load().size === 80, "stops at 80%");
+
+    // Paper unless you pick dark, and easy to read either way
+    const rgb = (color) => color.match(/[\d.]+/g).slice(0, 3).map((n) => n / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    const light = (color) => { const [r, g, b] = rgb(color); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const contrast = (el) => { const a = light(getComputedStyle(el).color), b = light(getComputedStyle(document.body).backgroundColor); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
+    const quiet = document.querySelector(".turn small");
+    showDark(load().dark);
+    check(light(getComputedStyle(document.body).backgroundColor) > 0.8, "starts as light paper, even on a dark device");
+    check(contrast(paragraphs[0]) >= 7 && contrast(quiet) >= 4.5, `light page is easy to read (${contrast(paragraphs[0]).toFixed(1)} and ${contrast(quiet).toFixed(1)} to 1)`);
+    $("r-dark").click();
+    check(light(getComputedStyle(document.body).backgroundColor) < 0.05 && load().dark === true && $("r-dark").getAttribute("aria-pressed") === "true", "Dark works and is saved");
+    check(contrast(paragraphs[0]) >= 7 && contrast(quiet) >= 4.5, `dark page is easy to read (${contrast(paragraphs[0]).toFixed(1)} and ${contrast(quiet).toFixed(1)} to 1)`);
+    $("r-light").click();
+    check(light(getComputedStyle(document.body).backgroundColor) > 0.8 && load().dark === false, "Light goes back to paper");
     const small = [...document.querySelectorAll(".bar a, button, summary, .turn a")].filter((el) => el.getClientRects().length)
       .filter((el) => { const r = el.getBoundingClientRect(); return r.height < 43.5 || (!el.matches("summary") && r.width < 43.5); });
     check(!small.length, "buttons and links are at least 44px" + small.map((el) => " / " + el.textContent.trim()).join(""));
@@ -128,6 +145,7 @@
     localStorage.removeItem(KEY);
     check(others.every(([k, v]) => localStorage.getItem(k) === v), "your real places weren't touched");
     showSize(100);
+    showDark(false);
     scrollTo(0, 0);
 
     const failed = results.filter(([ok]) => !ok);
