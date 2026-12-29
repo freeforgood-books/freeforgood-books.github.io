@@ -162,7 +162,7 @@ footer { margin-top: 2.5rem; padding: 1.5rem 0 calc(1.75rem + env(safe-area-inse
 
 /* ---- wider screens: covers in a row, and each picture beside its words ---- */
 @media (min-width: 40rem) {
-  .wall { grid-template-columns: repeat(auto-fit, minmax(8rem, 13.5rem)); gap: 1.75rem; }
+  .wall { grid-template-columns: repeat(auto-fit, minmax(8rem, 12rem)); gap: 1.75rem; }
   dl { grid-template-columns: 1fr 1fr; }
 }
 /* The picture stays a bit wider than tall, so the lettering on the cover stays out of view */

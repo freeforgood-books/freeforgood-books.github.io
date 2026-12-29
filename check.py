@@ -6,6 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 # SHA-256 of each finished EPUB, exactly as the owner delivered it
 BOOKS = {
+    "A_Practical_Stoic_Guide.epub": "795ef76b2df13c102f0e463d12f229301fbed93b841795c0b686cb87ad2d3b2b",
     "Psalms_and_Proverbs.epub": "20671f08cbc5d9ef785f9074e8280452598cb25dc02f7d533ebec1453e00cf20",
     "The_Four_Gospels.epub": "b21e82673e0b61478dc59e13b903f4e7d002f02d4e0a245577485d6dfa6eb6cb",
     "The_Lotus_Sutra_A_New_Translation_from_the_Chinese.epub": "df42fde6652bda0cad0c7706a7846ba7173e6300b8847285de53ff1d8673bb2a",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (Dec 28, 2026)
+
+One new book at the top: A Practical Stoic Guide, a beginner's guide to Stoicism with short exercises. It uses the shelf's navy and gold colors. On wide screens the covers are slightly smaller, so all five fit in one row. The other four books, their file names and their sharing terms are unchanged.
+
+Tested: Chrome on Linux, headless, on a local copy (Dec 28, 2026). `check.py` passed all 48 checks. The release check passed (no self-test page, so that line is skipped). The accessibility checker found nothing at 4 sizes in light and dark. By hand: the new scene's 8 color pairs (lowest 7.9 to 1), text at 200% and wider text spacing at 13 widths from 320 to 1920 pixels, keyboard order and focus rings, and all five covers, back links and downloads tapped at phone size. Each download is identical to its file on the shelf. The new book matches the owner's finished file, passes EPUBCheck with no errors or warnings, and has no personal details, scripts or outside requests inside. Not yet tested: a real iPhone, Kindle or Android phone, or a screen reader.
+
 ## 1.1.0 (Dec 26, 2026)
 
 A new look. All the covers come first: pick one and the page takes you to that book. Each book has its own scene, with its cover art across the page, its own colors and its own edge (lotus petals, hills, waves or beads). New lettering, sharper cover pictures, and a "Back to all covers" link after each book. The books, their file names and their sharing terms are unchanged.

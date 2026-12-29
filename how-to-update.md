@@ -53,7 +53,7 @@ If the book can't be sold, write "Free to share, not to sell." in the bold part.
 
 The new book's scene is navy and gold until it gets its own colors. Claude can add those later: one light and one dark line for SHORTNAME under "book colors" in `style.css`. The scene shows the lower two thirds of the cover, so the title can stay at the top.
 
-**4. Raise the version.** Near the bottom of `index.html`, change both version numbers (for example 1.1.0 → 1.2.0). Tap **Commit changes**.
+**4. Raise the version.** Near the bottom of `index.html`, change both version numbers (for example 1.2.0 → 1.3.0). Tap **Commit changes**.
 
 **5. Look.** Wait two minutes, open the shelf, and try the new Download button.
 

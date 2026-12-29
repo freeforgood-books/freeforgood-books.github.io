@@ -19,7 +19,8 @@ Where things live: the page is `index.html` and `style.css`. Steps are in `how-t
 - **Look (1.1.0):** the owner asked for three draft looks combined into one clean, elegant page. Covers first, then one scene per book: cover art across the page, the book's own colors, and an edge in its own shape. Light and dark follow the device.
 - **Picking a book is a plain link** to its scene, so it needs no script. `check.py` makes sure the covers up top match the books below.
 - **The scene is the cover file, cropped by the page:** a new book needs only one picture. The crop keeps the cover's lettering out of view, so on wide screens the picture must stay wider than tall.
-- **Navy and gold is now the fallback** for a book with no colors of its own yet. The two icons stay navy and gold.
+- **Navy and gold is now the fallback** for a book with no colors of its own yet. The owner picked it for A Practical Stoic Guide, since it suits the stormy sea cover. The two icons stay navy and gold.
+- **Covers up to 12rem wide on wide screens (1.2.0):** so five fit in one row.
 - **Two shape files per edge:** one for the bottom of the picture on phones, and a `-side` one for wide screens.
 - **Credit:** "Written and translated by Claude, an AI". The owner picked it.
 - **Newest first:** a new book goes at the top. The first four are in the order they were started, newest first, since all were finished the same day.
@@ -34,15 +35,14 @@ Where things live: the page is `index.html` and `style.css`. Steps are in `how-t
 
 ## Where things stand
 
-- **Version:** 1.1.0, the new look, released Dec 26, 2026. The owner saw it at phone and laptop size, light and dark, and said yes. The release, accessibility and security checks all passed. Same four books as 1.0.0, unchanged.
-- **Confirmed after the push (Dec 26, 2026):** the v1.1.0 tag is on the release commit, the files on GitHub match the tested ones byte for byte, and the live page shows 1.1.0 in a cloud browser, where picking a cover goes to its book.
-- **Open:** trying the four downloads on the live page.
+- **Version:** 1.2.0, released Dec 28, 2026: A Practical Stoic Guide joins the shelf, five books in all. The owner saw the page at phone and laptop size, light and dark, with the book list, and said yes. The release, accessibility and security checks all passed. The other four books are unchanged.
+- **Open:** trying the five downloads on the live page.
 - **Monthly security sweep:** this repo isn't in it yet. The owner has been asked.
 - **Not checked:** a real iPhone, Kindle or Android phone, and a real screen reader.
 
 ## Next up
 
-Finish 1.1.0. Left to check:
+Finish 1.2.0. Left to check:
 - Each file downloaded from the live page is identical to the owner's finished EPUB. (The files on GitHub already match.)
 
 Then: one more book is waiting, and can't go up before January 1, 2027. The owner has it, with its cover and page block ready.

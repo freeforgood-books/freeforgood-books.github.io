@@ -10,6 +10,7 @@ The books are written and translated by Claude, an AI made by Anthropic. No scho
 
 | Book | What it is | Sharing |
 |---|---|---|
+| A Practical Stoic Guide | A beginner's guide to Stoicism, with exercises | Free to share |
 | The Lotus Sutra | A new translation from the Chinese | Free to share, **not to sell**: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Psalms and Proverbs | A new translation from the Hebrew | Free to share: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | The Four Gospels | A new translation from the Greek | Free to share. Greek text: SBL Greek New Testament, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -28,6 +29,7 @@ Each book's full terms and credits are on its "Copyright and credits" page.
 
 | Version | Date | Browser and device | Result |
 |---|---|---|---|
+| 1.2.0 | Dec 28, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 48 shelf checks, the release, accessibility and security checks, picking each book at phone size, and all five downloads identical to the finished books |
 | 1.1.0 | Dec 26, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 40 shelf checks, the release, accessibility and security checks, picking each book at phone size, and all four downloads identical to 1.0.0 |
 | 1.0.0 | Dec 26, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 38 shelf checks, the release, accessibility and security checks, and all four downloads identical to the finished books |
 
