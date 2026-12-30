@@ -49,7 +49,7 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 - **Before that:** 1.4.0, released Dec 29, 2026: the plain paper reader. The owner saw a private preview and said yes.
 - **Before that:** 1.3.0, released Dec 29, 2026: the books can be read on the page. The owner saw a private preview, including the one script on the reading pages, and said yes.
 - **Before that:** 1.2.0, released Dec 28, 2026: A Practical Stoic Guide joins the shelf, five books in all. The owner saw the page at phone and laptop size, light and dark, with the book list, and said yes. The release, accessibility and security checks all passed. The other four books are unchanged.
-- **Confirmed after the push (Dec 29, 2026):** the v1.4.0 tag is on the release commit, the files on GitHub match the tested ones byte for byte, and in a cloud browser the live self-test passes all 57 checks. The owner ran it on a real iPhone the same day, and it passed all 57 there too.
+- **Confirmed after the push (Dec 29, 2026):** the v1.5.0 tag is on the release commit, the files on GitHub match the tested ones byte for byte, and in a cloud browser the live page shows all six books, the new book's pages open, and the live self-test passes all 57 checks. The owner ran the 1.4.0 self-test on a real iPhone, where it passed all 57; the reader's script and styles are the same in 1.5.0.
 - **Open:** trying the six downloads on the live page.
 - **Monthly security sweep:** this repo isn't in it yet. The owner has been asked.
 - **Not checked:** a Kindle or Android phone, and a real screen reader. On the iPhone, only the self-test has been run.
