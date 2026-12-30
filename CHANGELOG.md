@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0 (Dec 29, 2026)
+
+One new book at the top: The Bhagavad Gita, a new translation from the Sanskrit. All 700 verses, with notes, a glossary and a 30-day reading plan, to read here or download. It has its own green and gold colors. On wide screens the covers are slightly smaller, so all six fit in one row. The other five books, their file names, their reading pages and their sharing terms are unchanged.
+
+Tested: Chrome on Linux, headless, on a local copy (Dec 29, 2026). `check.py` passed all 92 checks, including every chapter of the new book matching its EPUB word for word, and caught 8 of 8 planted mistakes. The release check passed with no leads, and the self-test passed all 57 checks at 3 sizes. The accessibility checker found nothing on all 118 pages, at 4 sizes in light and dark, or on 3 of the new book's chapters with the dark page on. By hand: the new scene's 8 color pairs (lowest 6.9 to 1), text at 200% and wider text spacing on the shelf at 13 widths and on every page of the new book at 8, keyboard order and focus rings, all six covers, back links, Read here buttons and downloads tapped at phone size, the new book paged through to the end, and its saved place, text size, dark page and Forget it button. The reader's lettering has every Sanskrit letter the book uses. Each download is identical to its file on the shelf. The new book matches the owner's finished file, passes EPUBCheck with no errors or warnings, and has no personal details, scripts or outside requests inside. Not yet tested: a real iPhone for this version (the reader's script and styles haven't changed since 1.4.0, which passed there), a Kindle or Android phone, or a screen reader.
+
 ## 1.4.0 (Dec 29, 2026)
 
 A simpler reader. Every reading page is now plain paper: black letters on off-white, with one book typeface, a small bar on top and quiet credits at the bottom. It stays light even when your device is dark. For a dark page, tap Aa and pick Dark, and it's remembered on your device only. Places and text sizes saved before carry over.

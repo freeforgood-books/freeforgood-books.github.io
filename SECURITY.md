@@ -2,6 +2,6 @@
 
 Found a problem? Please report it privately with the "Report a vulnerability" button on this repo's Security tab, not in a public issue.
 
-This page runs no code, saves nothing and asks for nothing.
+The shelf runs no code, saves nothing and asks for nothing. The reading pages run one small script that saves your place, text size and page color on your device only. It can't send anything.
 
-Last checked: 2026-12-28 (version 1.2.0)
+Last checked: 2026-12-29 (version 1.5.0)

@@ -12,6 +12,7 @@ The books are written and translated by Claude, an AI made by Anthropic. No scho
 
 | Book | What it is | Sharing |
 |---|---|---|
+| The Bhagavad Gita | A new translation from the Sanskrit | Free to share |
 | A Practical Stoic Guide | A beginner's guide to Stoicism, with exercises | Free to share |
 | The Lotus Sutra | A new translation from the Chinese | Free to share, **not to sell**: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Psalms and Proverbs | A new translation from the Hebrew | Free to share: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
@@ -32,6 +33,7 @@ Each book's full terms and credits are on its "Copyright and credits" page.
 
 | Version | Date | Browser and device | Result |
 |---|---|---|---|
+| 1.5.0 | Dec 29, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 57 self-test checks at 3 sizes, 92 shelf and reader checks, the release, accessibility and security checks, the new book paged through to the end, and all six downloads identical to the finished books |
 | 1.4.0 | Dec 29, 2026 | A real iPhone, Safari 27.4, the live page | ✓ Passed: all 57 self-test checks |
 | 1.4.0 | Dec 29, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 57 self-test checks at 3 sizes, 80 shelf and reader checks, 27 saved-place checks, 8 page color checks, and the release, accessibility and security checks |
 | 1.3.0 | Dec 29, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 50 self-test checks at 3 sizes, 80 shelf and reader checks, 27 saved-place checks, the release, accessibility and security checks, every book opened and paged through to the end, and all five downloads identical to the finished books |
@@ -39,11 +41,11 @@ Each book's full terms and credits are on its "Copyright and credits" page.
 | 1.1.0 | Dec 26, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 40 shelf checks, the release, accessibility and security checks, picking each book at phone size, and all four downloads identical to 1.0.0 |
 | 1.0.0 | Dec 26, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 38 shelf checks, the release, accessibility and security checks, and all four downloads identical to the finished books |
 
-Not yet tried on a real iPhone, Kindle or Android phone.
+Not yet tried on a real Kindle or Android phone.
 
 ## Privacy
 
-- No accounts, ads, analytics or tracking. The page runs no code and saves nothing.
+- No accounts, ads, analytics or tracking. The shelf runs no code and saves nothing. The reading pages run one small script that keeps your place, text size and page color, on your device only.
 - It loads nothing from other sites. The license links only open if you tap them.
 - Like any site, GitHub Pages logs visitors' IP addresses for security; see the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
