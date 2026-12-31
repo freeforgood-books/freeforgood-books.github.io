@@ -51,9 +51,9 @@ header::after {
 .credit { margin-top: .35rem; }
 nav { margin-top: 1.25rem; }
 nav h2 { font-size: 1.5rem; }
-.wall { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: min(.8rem, 3.5vw); margin-top: .7rem; }
+.wall { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: min(1rem, 4vw); margin-top: .7rem; }
 .wall a { display: block; }
-.wall img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 8px 20px var(--shadow); }
+.wall img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: var(--lift); }
 .wall a:active img { opacity: .85; }
 /* The cover you pick lifts a little */
 @media (prefers-reduced-motion: no-preference) {

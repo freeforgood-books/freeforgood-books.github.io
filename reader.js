@@ -130,7 +130,8 @@ const Reader = (() => {
     const visit = performance.getEntriesByType("navigation")[0];
     const reloaded = Boolean(visit) && visit.type === "reload" && !location.hash;
     const back = (location.hash === "#r-here" || reloaded) && saved && saved.page === page;
-    if (location.hash === "#r-here") history.replaceState(null, "", location.pathname + location.search);
+    const looking = location.hash === "#r-look" || location.hash === "#r-here"; // came by an arrow in the bar, or Continue
+    if (looking) history.replaceState(null, "", location.pathname + location.search);
     let touched = false;
     for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(type, () => { touched = true; }, { passive: true });
     if (back) {
@@ -143,9 +144,10 @@ const Reader = (() => {
       document.fonts.ready.then(again);
       if (document.readyState !== "complete") addEventListener("load", again);
     }
-    // Turning to the next chapter moves your place there straight away
+    // Tapping Next at the end of a chapter moves your place there straight away.
+    // The arrows in the bar don't, until you scroll, so a tap by mistake never loses your place
     const previous = document.querySelector("a.previous");
-    if (saved && previous && previous.getAttribute("href") === saved.page) change((s) => { s.books[book] = { page, block: 0, part: 0 }; });
+    if (!looking && saved && previous && previous.getAttribute("href") === saved.page) change((s) => { s.books[book] = { page, block: 0, part: 0 }; });
     addEventListener("scroll", () => {
       if (!moved && scrollY < 80) return;
       moved = true;

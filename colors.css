@@ -4,27 +4,27 @@
 @font-face { font-family: "Alegreya Sans"; font-weight: 400; font-display: swap; src: url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2"); }
 
-/* ---- page colors ---- */
+/* ---- page colors: a gallery wall, warm cream by day and warm charcoal in dark mode. --lift is the shadow behind each cover ---- */
 :root {
   color-scheme: light dark;
   --gutter: min(1.6rem, 7vw);
-  --sky: #d3e4fb;
-  --sky-low: #fdeee2;
+  --sky: #fbf8f1;
+  --sky-low: #f1eadb;
   --page: #ffffff;
-  --text: #1a1d3a;
-  --focus: #1a1d3a;
-  --shadow: rgb(26 29 58 / .28);
-  --rule: #c6c8d8;
+  --text: #1c1a17;
+  --focus: #1c1a17;
+  --lift: 0 1px 2px rgb(40 28 10 / .45), 0 10px 18px -4px rgb(40 28 10 / .5), 0 22px 34px -10px rgb(40 28 10 / .4);
+  --rule: #d5cdbd;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --sky: #0d1130;
-    --sky-low: #38296a;
-    --page: #0d1130;
-    --text: #f1f0fb;
-    --focus: #f1f0fb;
-    --shadow: rgb(0 0 0 / .45);
-    --rule: #454b7c;
+    --sky: #26221d;
+    --sky-low: #3a332a;
+    --page: #1b1815;
+    --text: #f6f0e4;
+    --focus: #f6f0e4;
+    --lift: 0 0 0 1px rgb(255 244 220 / .35), 0 14px 26px rgb(0 0 0 / .6);
+    --rule: #574e42;
   }
 }
 

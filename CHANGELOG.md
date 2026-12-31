@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.0 (Dec 30, 2026)
+
+The covers stand out more. The shelf is now a warm cream, like a gallery wall, with deeper shadows behind the covers. On a dark device it's a warm charcoal, with a thin light edge around each cover. Each book's own page keeps its colors.
+
+Changing chapters is easier too. Next and Previous are now big buttons at the end of each chapter, and there are two arrows in the bar at the top, always in reach. If you tap an arrow by mistake, tap back and you're at the same words: your place moves only once you scroll the new chapter. On the smallest phones, chapters with a Sections link leave Shelf out of the bar, and Contents leads to it. The books, their file names and their sharing terms are unchanged.
+
+Tested: Chrome on Linux, headless, on a local copy (Dec 30, 2026). `check.py` passed all 107 checks, including every chapter matching its EPUB word for word. The release check passed with no leads. The self-test, with 3 new checks for the buttons and arrows, passed all 60 at 3 sizes. A planted mistake in the arrows and one in the Next button were both caught. The accessibility checker found nothing on the covers page, with each book picked, with both folded parts open, on all 139 reading pages, or on one chapter with the text size and page color panel open and with the dark page on, at 4 sizes. By hand: 726 checks of the shelf (every cover, button and download tapped at phone size, and the layout at 19 widths), and 1,203 of the reader (the arrows, the saved place, and the bar on all 132 chapters at 6 widths, and at 3 with text at 200%). Every book was paged through with Next and back with Previous. The new shelf's words have at least 11 to 1 contrast. The security review found no personal details or outside requests, and the shelf still runs no scripts. Not yet tested: a real iPhone for this version, a Kindle or Android phone, or a screen reader.
+
 ## 1.7.0 (Dec 30, 2026)
 
 A much shorter shelf. The page now opens on just the covers. Tap one and that book gets the page to itself, with an All books button to go back. On a phone, the covers page is about 1.9 screens long in Safari with its bars showing, down from about 16.4. "How to open a book" and "Good to know" fold up until you tap them. The note that no human expert has reviewed the books always shows. Old links to a single book still work. The books, their file names, their reading pages and their sharing terms are unchanged.

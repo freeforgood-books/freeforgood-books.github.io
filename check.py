@@ -148,8 +148,12 @@ for p, r in pages.items():
         to = Path(posixpath.normpath((p.parent / file).as_posix())) if file else p
         to = to / "index.html" if to.is_dir() else to
         ids = pages[to].ids if to in pages else re.findall(r'id="([^"]+)"', live)
-        if not to.is_file() or (anchor and anchor not in ids):
+        if not to.is_file() or (anchor and anchor not in ids and not (to in pages and anchor in ("r-here", "r-look"))):
             broken.append(f"{p.name} -> {h}")
+# The arrows in the bar go where the big buttons go
+turns = lambda t, kind: re.findall(rf'<a class="{kind}" href="([a-z0-9-]+\.html)', t)
+check(all(turns(t, "to-previous") == turns(t, "previous") and turns(t, "to-next") == turns(t, "next") and len(turns(t, "next") + turns(t, "previous")) >= 1
+          for t in (p.read_text(encoding="utf-8") for p in pages if p.name != "index.html")), "the arrows in the bar match Next and Previous on every chapter")
 check(not broken, "every link inside the reader works" + "".join(f"\n     {b}" for b in broken[:5]))
 print(f"{len(blocks)} books, {len(fails)} failed")
 sys.exit(1 if fails else 0)

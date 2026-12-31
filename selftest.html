@@ -2,7 +2,7 @@
 <html lang="en" data-key="freeforgoodbooks-selftest">
 <head>
 <meta charset="utf-8">
-<!-- APP_VERSION = "1.7.0" -->
+<!-- APP_VERSION = "1.8.0" -->
 <!-- Checks the reader's script and styles on a real device, with made-up words and its own storage key, wiped every run. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -21,6 +21,7 @@
 <a href="./">Shelf</a>
 <a href="#r-run">Report</a>
 <a href="#r-jump">Sections</a>
+<span class="step"><a class="to-previous" href="#one" aria-label="Previous: One"></a><a class="to-next" href="#two" aria-label="Next: Three"></a></span>
 <button type="button" id="r-aa" aria-label="Aa, text size and page color" aria-expanded="false" aria-controls="r-size" hidden>Aa</button>
 <div class="size" id="r-size" role="group" aria-label="Text size and page color" hidden>
 <div>
@@ -51,7 +52,7 @@
 <ul role="list"><li><a href="#one">One</a></li><li><a href="#two">Two</a></li></ul>
 </details>
 <article id="st-words"></article>
-<nav class="turn" aria-label="Chapters"><a class="previous" href="one.html"><small>Previous</small> One</a></nav>
+<nav class="turn" aria-label="Chapters"><a class="previous" href="one.html"><small>Previous</small> One</a> <a class="next" href="three.html"><small>Next</small> Three</a></nav>
 </main>
 </body>
 </html>

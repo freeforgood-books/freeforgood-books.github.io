@@ -64,6 +64,13 @@ a { color: inherit; text-underline-offset: .18em; }
 .bar a { display: flex; align-items: center; min-width: 44px; min-height: 44px; text-decoration: none; }
 .bar a:hover { text-decoration: underline; }
 button { font: inherit; color: inherit; background: none; border: 0; border-radius: 3px; min-height: 44px; min-width: 44px; padding: 0 .5rem; cursor: pointer; }
+/* Arrows to the chapter before and after, always in reach. Next stays beside Aa, even in the first chapter */
+.step { display: flex; margin-left: auto; color: var(--text); }
+.bar .step a { justify-content: center; }
+.step a::before { content: ""; width: .7rem; height: .7rem; border: solid; border-width: 0 3px 3px 0; transform: translateX(-.15rem) rotate(-45deg); }
+.step .to-previous::before { transform: translateX(.15rem) rotate(135deg); }
+.step a:active { opacity: .6; }
+.step + #r-aa { margin-left: 0; }
 #r-aa { font-family: Alegreya, Georgia, serif; font-size: 1.4rem; margin-left: auto; margin-right: -.5rem; }
 .size { flex: 1 0 100%; padding: .25rem 0 .9rem; color: var(--text); }
 .size div { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
@@ -76,6 +83,13 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
 @media (min-height: 30rem) {
   @container (min-width: 15.5em) { .bar { position: sticky; top: 0; z-index: 2; } }
 }
+/* Phones: closer together, so it all fits on one line */
+@container (max-width: 24em) {
+  #r-aa { margin-right: max(-.5rem, -2.5vw); }
+  .bar { gap: 0 min(.8rem, 2.5vw); padding-left: max(min(1.2rem, 4vw), env(safe-area-inset-left)); padding-right: max(min(1.2rem, 4vw), env(safe-area-inset-right)); font-size: 1.1rem; }
+}
+/* The smallest phones, on pages with a Sections link: Shelf goes, since Contents leads to it */
+@container (min-width: 15.5em) and (max-width: 17em) { .bar:has([href="#r-jump"]) > a:first-child { display: none; } }
 .band { padding-top: 1.75rem; }
 .band > p { color: var(--soft); }
 h1 { font-size: clamp(2rem, 1.6rem + 2vw, 2.6rem); line-height: 1.12; margin-top: .15rem; }
@@ -175,15 +189,32 @@ article :is(th, td) { border: 1px solid color-mix(in srgb, var(--text) 55%, tran
 .grc { font-family: "Cardo Greek", "Times New Roman", serif; }
 .zh { font-family: "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", serif; }
 
-/* ---- previous and next ---- */
-.turn { display: grid; gap: .25rem .75rem; margin-top: 2.5rem; padding-top: 1rem; }
-.turn { border-top: 1px solid var(--line); }
-.turn a { display: block; min-height: 44px; padding: .4rem 0; line-height: 1.25; text-decoration: none; }
-.turn small { display: block; font-size: 1.05rem; color: var(--soft); }
-.next { order: -1; }
+/* ---- previous and next ----
+   Real buttons: Next is solid, Previous is outlined. The word is big, with the chapter's name under it. */
+.turn { display: grid; gap: .75rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.turn a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  gap: .1rem .9rem;
+  min-height: 72px;
+  padding: .7rem 1.1rem;
+  border: 2px solid var(--text);
+  border-radius: 6px;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.turn small { grid-area: 1 / 1; font-size: 1.4rem; font-weight: 700; }
+.turn a::after { content: ""; grid-area: 1 / 2 / span 2; width: .8rem; height: .8rem; margin-right: .25rem; border: solid; border-width: 0 3px 3px 0; transform: rotate(-45deg); }
+.turn .next { order: -1; background: var(--text); color: var(--page); }
+.turn .previous { grid-template-columns: auto minmax(0, 1fr); }
+.turn .previous small { grid-area: 1 / 2; }
+.turn .previous::after { grid-area: 1 / 1 / span 2; margin: 0 0 0 .25rem; transform: rotate(135deg); }
+.turn a:active { opacity: .85; }
 @container (min-width: 28em) {
   .turn { grid-template-columns: 1fr 1fr; }
-  .next { order: 0; grid-column: 2; text-align: right; }
+  .turn .next { order: 0; grid-column: 2; }
 }
 
 /* ---- credits, on every page ---- */

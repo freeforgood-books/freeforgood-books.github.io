@@ -18,7 +18,7 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 - **Reading pages are plain web pages made ahead of time (1.3.0):** a reader that opens EPUBs in the browser needs a lot of code. So `build_reader.py` turns each chapter into its own page, and the books still open and read with scripts off.
 - **One small script on the reading pages (1.3.0):** the owner asked for a remembered place and a text size button. The lock there is `script-src 'self'`, so only this site's own files can run, and `connect-src 'none'` still means nothing can be sent. `check.py` allows only `reader.js`.
 - **What's saved:** one key, `freeforgoodbooks-v1`, holding the text size, the dark choice and, for each book, the chapter, which paragraph, and how far through it. A paragraph, not a scroll position, so the place survives a new text size or a turned phone. No backup, since losing it costs little. Never rename the key.
-- **When a place is saved:** once you scroll, or tap Next. Opening the credits, glossary or answer key leaves it alone.
+- **When a place is saved:** once you scroll, or tap the big Next. Opening the credits, glossary or answer key leaves it alone.
 - **The words come from the EPUB, the terms from the shelf's block:** nothing is typed twice. `check.py` compares every chapter with its EPUB, word for word, with its own separate code.
 - **Left out of the reader:** the EPUB's cover page, title page, half-title page and contents. The book's opening page does their job.
 - **Credits on every reading page,** not just the first, since people share links to single chapters.
@@ -31,6 +31,10 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 - **The page name stays for screen readers (1.7.0)** when a book is picked, so every view has a main heading. Browsers too old for `:has()` show the covers above the picked book.
 - **Help is folded, the review note isn't (1.7.0):** "How to open a book" and "Good to know" open with a tap. The line saying no human expert has reviewed the books always shows, and `check.py` makes sure.
 - **The full reading-page accessibility check runs only when a release touches those pages (Dec 30, 2026):** the owner okayed it, since it checks all 139 pages and most releases don't change them. The exact rule is in `how-to-update.md`.
+- **Gallery colors (1.8.0):** the owner wanted the covers to stand out more, and picked this from three drafts (the others were a midnight blue and a wooden shelf). The shelf is warm cream, or warm charcoal on a dark device, with deeper shadows behind the covers and a thin light edge around them in dark mode. Each book's own page keeps its colors. The values are at the top of `colors.css`.
+- **Next and Previous are real buttons (1.8.0),** Next solid and Previous outlined, since the owner found the old links too easy to miss.
+- **Arrows in the reader's bar (1.8.0):** the owner chose them so chapters can be changed without scrolling to the end. They carry a mark (`#r-look` ahead, `#r-here` back) that `reader.js` reads and removes. Looking ahead doesn't move your place until you scroll, and going back finds your words again, so a tap by mistake costs nothing. The big Next button still moves your place right away.
+- **On the smallest phones, chapters with a Sections link hide Shelf in the bar (1.8.0),** so it stays on one line. Contents leads to the shelf.
 - **Three covers in a row on phones (1.7.0, was two),** to keep the covers page short.
 - **Shorter pictures on tablets (1.7.0),** so the buttons sit higher.
 - **The scene is the cover file, cropped by the page:** a new book needs only one picture. The crop keeps the cover's lettering out of view, so on wide screens the picture must stay wider than tall.
@@ -53,7 +57,8 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 
 ## Where things stand
 
-- **Live version:** 1.7.0, released Dec 30, 2026: a much shorter shelf. The owner picked this layout from two drafts, saw the finished page at phone and laptop size, light and dark, and said yes. The release, accessibility and security checks all passed. The books, their reading pages, `reader.js` and `reader.css` are unchanged.
+- **Live version:** 1.8.0, released Dec 30, 2026: new shelf colors, bigger Next and Previous buttons, and arrows in the reader's bar. The owner picked each from drafts and saw pictures of the page. The release, accessibility and security checks all passed. The books are unchanged.
+- **Before that:** 1.7.0, released Dec 30, 2026: a much shorter shelf. The owner picked this layout from two drafts, saw the finished page at phone and laptop size, light and dark, and said yes. The release, accessibility and security checks all passed. The books, their reading pages, `reader.js` and `reader.css` are unchanged.
 - **Before that:** 1.6.0, released Dec 30, 2026: The Hermetic Writings joins the shelf, seven books in all. The owner sent the finished file and said yes to making it public, with the checks run first. The release, accessibility and security checks all passed. The other six books and `reader.js` are unchanged. `reader.css` gained one line, for the new book only.
 - **Before that:** 1.5.0, released Dec 29, 2026: The Bhagavad Gita joins the shelf, six books in all. The owner saw the page at phone and laptop size, light and dark, with a list of what would go public, and said yes. The release, accessibility and security checks all passed. The other five books and the reader's script and styles are unchanged.
 - **Before that:** 1.4.0, released Dec 29, 2026: the plain paper reader. The owner saw a private preview and said yes.
@@ -69,7 +74,7 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 
 ## Next up
 
-Check 1.7.0 on the live page. Done when:
+Check 1.8.0 on the live page. Done when:
 - The whole shelf fits in about a screen and a half on an iPhone. (All the covers do. The whole page, with the notes under them, is about 1.9. The owner has been asked whether to trim it.)
 - Every book is one tap away, and its Read here and Download buttons still work.
 - Each book on the shelf opens and reads in the browser, on a phone and a laptop, light and dark.

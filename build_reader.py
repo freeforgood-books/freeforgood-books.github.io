@@ -229,11 +229,13 @@ def chapter(book, chaps, i, pages, images):
         rows = "\n".join(f'<li><a href="#{esc(a)}">{esc(t, quote=False)}</a></li>' for a, t in sections)
         jump = f'<details class="jump" id="r-jump">\n<summary>Sections on this page</summary>\n<ul role="list">\n{rows}\n</ul>\n</details>\n'
         bar += '\n<a href="#r-jump">Sections</a>'
-    bar += "\n" + SIZE
-    turn = []
-    for j, word in ((i - 1, "Previous"), (i + 1, "Next")):
+    turn, step = [], []
+    # The arrows in the bar carry a mark that reader.js reads: going back finds your words again, and looking ahead keeps your place
+    for j, word, mark in ((i - 1, "Previous", "r-here"), (i + 1, "Next", "r-look")):
         if 0 <= j < len(chaps):
+            step.append(f'<a class="to-{word.lower()}" href="{chaps[j]["slug"]}.html#{mark}" aria-label="{word}: {esc(chaps[j]["title"])}"></a>')
             turn.append(f'<a class="{word.lower()}" href="{chaps[j]["slug"]}.html"><small>{word}</small> {esc(chaps[j]["title"], quote=False)}</a>')
+    bar += '\n<span class="step">' + "".join(step) + "</span>\n" + SIZE
     title = esc(c["title"], quote=False)
     band_title = re.sub(r" (?=\d)", "\u00a0", title)  # keeps "Book 1" on one line
     main = f"""<header class="band">

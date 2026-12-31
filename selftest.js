@@ -110,13 +110,16 @@
     const rgb = (color) => color.match(/[\d.]+/g).slice(0, 3).map((n) => n / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
     const light = (color) => { const [r, g, b] = rgb(color); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
     const contrast = (el) => { const a = light(getComputedStyle(el).color), b = light(getComputedStyle(document.body).backgroundColor); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
-    const quiet = document.querySelector(".turn small");
+    const quiet = document.querySelector(".band > p");
+    const solid = () => { const s = getComputedStyle(document.querySelector(".next")), a = light(s.color), b = light(s.backgroundColor); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 7 && Math.abs(b - light(getComputedStyle(document.body).backgroundColor)) > 0.5; };
     showDark(load().dark);
     check(light(getComputedStyle(document.body).backgroundColor) > 0.8, "starts as light paper, even on a dark device");
     check(contrast(paragraphs[0]) >= 7 && contrast(quiet) >= 4.5, `light page is easy to read (${contrast(paragraphs[0]).toFixed(1)} and ${contrast(quiet).toFixed(1)} to 1)`);
+    check(solid(), "the Next button stands out on the light page");
     $("r-dark").click();
     check(light(getComputedStyle(document.body).backgroundColor) < 0.05 && load().dark === true && $("r-dark").getAttribute("aria-pressed") === "true", "Dark works and is saved");
     check(contrast(paragraphs[0]) >= 7 && contrast(quiet) >= 4.5, `dark page is easy to read (${contrast(paragraphs[0]).toFixed(1)} and ${contrast(quiet).toFixed(1)} to 1)`);
+    check(solid(), "the Next button stands out on the dark page");
     $("r-light").click();
     check(light(getComputedStyle(document.body).backgroundColor) > 0.8 && load().dark === false, "Light goes back to paper");
     const small = [...document.querySelectorAll(".bar a, button, summary, .turn a")].filter((el) => el.getClientRects().length)
@@ -124,6 +127,8 @@
     check(!small.length, "buttons and links are at least 44px" + small.map((el) => " / " + el.textContent.trim()).join(""));
     dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     check($("r-size").hidden, "Esc closes the panel");
+    const arrows = [...document.querySelectorAll(".step a")].map((el) => el.getBoundingClientRect());
+    check(arrows.length === 2 && arrows.every((r) => r.left >= 0 && r.right <= innerWidth) && arrows[0].right <= arrows[1].left + 1, "both arrows show at the top");
     showSize(100);
 
     // Scrolling saves your place by itself
