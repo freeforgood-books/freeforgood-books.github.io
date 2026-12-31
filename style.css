@@ -1,4 +1,5 @@
-/* Free for Good Books. Each book is its own scene: full-width cover art, its own colors and its own edge.
+/* Free for Good Books. The page opens on the covers. The book you pick gets the page to
+   itself, as its own scene: full-width cover art, its own colors and its own edge.
    Light and dark follow the device. Lettering and colors are in colors.css. */
 
 /* ---- base ---- */
@@ -8,7 +9,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @supports (font: -apple-system-body) {
   @media (hover: none) { html { font: -apple-system-body; } }
 }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--page);
@@ -25,7 +25,7 @@ body {
   padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 h1, h2, h3 { font-family: Marcellus, Optima, Palatino, serif; font-weight: 400; line-height: 1.03; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2.5rem, 1.3rem + 8.5vw, 5rem); letter-spacing: -.02em; }
+h1 { font-size: clamp(2.1rem, 1.35rem + 4vw, 5rem); letter-spacing: -.02em; }
 h2 { font-size: 1.9rem; line-height: 1.15; }
 h3 { font-size: clamp(2.5rem, 1.5rem + 6.5vw, 4.25rem); letter-spacing: -.02em; }
 p { margin: 0; }
@@ -35,7 +35,7 @@ a { color: inherit; text-underline-offset: .18em; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---- the opening: title, then every cover standing on a hill ---- */
-header { position: relative; background: linear-gradient(var(--sky), var(--sky-low)); padding: calc(2.75rem + env(safe-area-inset-top)) 0 2.5rem; }
+header { position: relative; background: linear-gradient(var(--sky), var(--sky-low)); padding: calc(1.75rem + env(safe-area-inset-top)) 0 2.5rem; }
 header::after {
   content: "";
   position: absolute;
@@ -47,11 +47,11 @@ header::after {
   -webkit-mask: url(edges/horizon.svg) 0 0 / 100% 100% no-repeat;
   mask: url(edges/horizon.svg) 0 0 / 100% 100% no-repeat;
 }
-.lead { font-size: 1.35rem; line-height: 1.35; margin-top: 1.1rem; text-wrap: balance; }
-.credit { margin-top: .5rem; }
-nav { margin-top: 2.25rem; }
+.lead { font-size: 1.25rem; line-height: 1.35; margin-top: .7rem; text-wrap: balance; }
+.credit { margin-top: .35rem; }
+nav { margin-top: 1.25rem; }
 nav h2 { font-size: 1.5rem; }
-.wall { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: min(1.25rem, 5vw); margin-top: 1rem; }
+.wall { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: min(.8rem, 3.5vw); margin-top: .7rem; }
 .wall a { display: block; }
 .wall img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 8px 20px var(--shadow); }
 .wall a:active img { opacity: .85; }
@@ -62,8 +62,17 @@ nav h2 { font-size: 1.5rem; }
   @media (hover: hover) { .wall a:hover img { transform: translateY(-6px); } }
 }
 
+/* ---- one book at a time ----
+   The address says which book is picked (like #lotus), so this needs no script. No book picked: just the covers.
+   The page name stays for screen readers. Browsers too old for :has() keep the covers on top of the book. */
+.book:not(:target) { display: none; }
+body:has(.book:target) header { padding: 0; background: none; }
+body:has(.book:target) nav { display: none; }
+body:has(.book:target) header::after { content: none; }
+body:has(.book:target) .hello { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* ---- one scene per book ---- */
-.book { background: var(--ground); color: var(--ink); --focus: var(--ink); }
+.book { position: relative; background: var(--ground); color: var(--ink); --focus: var(--ink); }
 .cover { display: block; width: 100%; height: auto; aspect-ratio: 640 / 580; object-fit: cover; object-position: 50% 80%; }
 .label {
   position: relative;
@@ -89,6 +98,22 @@ h3 { color: var(--title); }
 .sub { font-family: Marcellus, Optima, Palatino, serif; font-size: 1.3rem; line-height: 1.25; margin-top: -.3rem; text-wrap: balance; }
 .terms { font-size: 1.1rem; border-top: 1px solid var(--title); padding-top: 1rem; margin-top: .25rem; }
 .terms a, .back { display: flex; align-items: center; min-height: 44px; width: fit-content; }
+/* The way back sits on the picture, in the book's own colors */
+.back {
+  position: absolute;
+  z-index: 1;
+  top: calc(.9rem + env(safe-area-inset-top));
+  left: max(1rem, env(safe-area-inset-left));
+  gap: .5rem;
+  padding: 0 1.1rem 0 .95rem;
+  border-radius: 999px;
+  background: var(--ground);
+  font-weight: 700;
+  text-decoration: none;
+}
+.back::before { content: ""; width: .55rem; height: .55rem; border: solid; border-width: 0 0 2px 2px; transform: rotate(45deg); }
+.back:hover { text-decoration: underline; }
+.back:focus-visible { outline-offset: -5px; border-radius: 999px; }
 .read, .get {
   display: flex;
   flex-wrap: wrap;
@@ -111,20 +136,30 @@ h3 { color: var(--title); }
 .read:active, .get:active { opacity: .85; }
 
 /* ---- notes ---- */
-.notes { padding-top: 3.25rem; }
+.human { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 44px; padding: .5rem 0; border-top: 1px solid var(--rule); cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: .55rem; height: .55rem; margin-right: .3rem; border: solid; border-width: 0 2px 2px 0; transform: translateY(-.15rem) rotate(45deg); }
+details[open] > summary::after { transform: translateY(.15rem) rotate(225deg); }
+details[open] { padding-bottom: 1.5rem; }
+summary h2 { font-size: 1.4rem; }
 .notes p { max-width: 40rem; margin-top: 1rem; }
-dl { margin: 1.25rem 0 0; display: grid; gap: 1.25rem 3rem; }
+dl { margin: .75rem 0 0; display: grid; gap: 1.25rem 3rem; }
 dl > div { min-width: 0; }
 dt { font-family: Marcellus, Optima, Palatino, serif; font-size: 1.3rem; }
 dd { margin: .15rem 0 0; max-width: 40rem; overflow-wrap: anywhere; }
-footer { margin-top: 2.5rem; padding: 1.5rem 0 calc(1.75rem + env(safe-area-inset-bottom)); }
+footer { padding: 1rem 0 calc(1.75rem + env(safe-area-inset-bottom)); }
 
 /* ---- wider screens: covers in a row, and each picture beside its words ---- */
 @media (min-width: 40rem) {
   .wall { grid-template-columns: repeat(auto-fit, minmax(8rem, 8.25rem)); gap: 1.75rem; }
   dl { grid-template-columns: 1fr 1fr; }
 }
-/* Keeps the hands and stars at the top of this cover in view */
+/* Tablets: a shorter picture, so the buttons aren't far down */
+@media (min-width: 40rem) and (max-width: 71.99rem) { .cover { aspect-ratio: 640 / 430; object-position: 50% 72%; } }
+/* Keeps the head, hands and stars at the top of this cover in view */
+@media (max-width: 39.99rem) { .hermetic .cover { object-position: 50% 74%; } }
+@media (min-width: 40rem) and (max-width: 71.99rem) { .hermetic .cover { object-position: 50% 58%; } }
 @media (min-width: 72rem) { .hermetic .cover.cover { object-position: 50% 71%; } }
 /* This book has more words, so on small laptops they sit closer, to keep the cover's lettering out of view */
 @media (min-width: 72rem) and (max-width: 87.5rem) {
@@ -133,14 +168,14 @@ footer { margin-top: 2.5rem; padding: 1.5rem 0 calc(1.75rem + env(safe-area-inse
 }
 /* The picture stays a bit wider than tall, so the lettering on the cover stays out of view */
 @media (min-width: 72rem) {
-  header { padding-top: 4.5rem; }
-  nav { margin-top: 3rem; }
+  header { padding-top: 3rem; }
+  nav { margin-top: 2rem; }
   .book { display: grid; grid-template-columns: 1.3fr 1fr; min-height: 47vw; }
   .cover { height: 0; min-height: 100%; aspect-ratio: auto; object-position: 50% 76%; }
   .label { justify-content: center; gap: .8rem; padding: 1.25rem max(2.5rem, env(safe-area-inset-right)) 1.25rem 3rem; }
   h3 { font-size: clamp(2.5rem, 4vw, 4.25rem); }
   .label > * { width: 100%; max-width: 32rem; }
-  .label .terms a, .label .back { width: fit-content; }
+  .label .terms a { width: fit-content; }
   .label::before {
     max-width: none;
     top: 0;

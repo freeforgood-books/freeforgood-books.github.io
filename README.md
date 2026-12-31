@@ -24,8 +24,8 @@ Each book's full terms and credits are on its "Copyright and credits" page.
 
 ## How to open a book
 
-- **Right here:** tap Read here under any book. You need to be online. Your place, text size and page color are saved on your device only. Safari can forget them after about a week without a visit.
-- **iPhone or iPad:** tap Download, open the Files app, look in Downloads and tap the book. It opens in Apple Books.
+- **Right here:** pick a book, then tap Read here. You need to be online. Your place, text size and page color are saved on your device only. Safari can forget them after about a week without a visit.
+- **iPhone or iPad:** pick a book, tap Download, open the Files app, look in Downloads and tap the book. It opens in Apple Books.
 - **Kindle:** in the Kindle app on a phone, share the file to Kindle. Or upload it at amazon.com/sendtokindle.
 - **Android:** open the download with Google Play Books or another reading app.
 - **Computer:** Books on a Mac, or any free EPUB reader on Windows or Linux.
@@ -34,6 +34,7 @@ Each book's full terms and credits are on its "Copyright and credits" page.
 
 | Version | Date | Browser and device | Result |
 |---|---|---|---|
+| 1.7.0 | Dec 30, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 57 self-test checks at 3 sizes, 106 shelf and reader checks, the release, accessibility and security checks, every book picked, opened and downloaded at phone size, and all seven downloads identical to the finished books |
 | 1.6.0 | Dec 30, 2026 | A real iPhone, Safari 27.4, the live page | ✓ Passed: all 57 self-test checks |
 | 1.6.0 | Dec 30, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 57 self-test checks at 3 sizes, 104 shelf and reader checks, the release, accessibility and security checks, the new book paged through to the end, and all seven downloads identical to the finished books |
 | 1.5.0 | Dec 29, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 57 self-test checks at 3 sizes, 92 shelf and reader checks, the release, accessibility and security checks, the new book paged through to the end, and all six downloads identical to the finished books |
@@ -73,7 +74,7 @@ This shelf is for family and friends. Found a mistake? Tell the person who sent 
 | `read/` | The reading pages, made by `build_reader.py`. Never edited by hand |
 | `build_reader.py` | Makes the reading pages from the EPUBs |
 | `books/` | The EPUB files |
-| `covers/` | One cover picture for each book, used up top and in its scene |
+| `covers/` | One cover picture for each book, used on the shelf and in its scene |
 | `edges/` | The shapes along each scene: petals, hills, waves and beads |
 | `fonts/` | The Marcellus, Alegreya Sans, Alegreya and Cardo fonts and their license (SIL Open Font License 1.1) |
 | `favicon.png`, `apple-touch-icon.png` | The icons |

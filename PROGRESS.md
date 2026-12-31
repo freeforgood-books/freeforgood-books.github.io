@@ -2,7 +2,7 @@
 
 ## Brief
 
-A small public bookshelf for family and friends, on GitHub Pages: one page with a cover, title, short description, sharing terms, Read here button and download button for each book, plus reading pages for each book. Address: https://freeforgood-books.github.io/
+A small public bookshelf for family and friends, on GitHub Pages: one page of covers, where the picked book shows its title, short description, sharing terms, Read here button and download button, plus reading pages for each book. Address: https://freeforgood-books.github.io/
 
 Ground rules:
 - No accounts, tracking, ads or outside requests. No scripts on the shelf. The reading pages run one small script of our own, `reader.js`, and nothing else.
@@ -27,11 +27,15 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 - **Chapter addresses come from chapter titles** (the words before any colon or bracket), so links stay the same if chapters are added.
 - **Name:** "Free for Good Books". The owner picked it.
 - **Look (1.1.0):** the owner asked for three draft looks combined into one clean, elegant page. Covers first, then one scene per book: cover art across the page, the book's own colors, and an edge in its own shape. Light and dark follow the device.
-- **Picking a book is a plain link** to its scene, so it needs no script. `check.py` makes sure the covers up top match the books below.
+- **One book at a time (1.7.0):** the owner found the page too long to scroll. Now it opens on just the covers, and the picked book gets the page to itself, with an "All books" button on its picture. Picking a book is still a plain link to its scene (like `#lotus`), and `style.css` shows only that one, so it needs no script, old links keep working, and the Back button works. `check.py` makes sure the covers match the books, in order.
+- **The page name stays for screen readers (1.7.0)** when a book is picked, so every view has a main heading. Browsers too old for `:has()` show the covers above the picked book.
+- **Help is folded, the review note isn't (1.7.0):** "How to open a book" and "Good to know" open with a tap. The line saying no human expert has reviewed the books always shows, and `check.py` makes sure.
+- **Three covers in a row on phones (1.7.0, was two),** to keep the covers page short.
+- **Shorter pictures on tablets (1.7.0),** so the buttons sit higher.
 - **The scene is the cover file, cropped by the page:** a new book needs only one picture. The crop keeps the cover's lettering out of view, so on wide screens the picture must stay wider than tall.
 - **Navy and gold is now the fallback** for a book with no colors of its own yet. The owner picked it for A Practical Stoic Guide, since it suits the stormy sea cover. The Bhagavad Gita has green and gold from its own cover, so the two don't look alike side by side (1.5.0). The Hermetic Writings is black and gold on a pale sand color, or gold on near-black in dark mode (1.6.0). The two icons stay navy and gold.
 - **Covers up to 8.25rem wide on wide screens (1.6.0, was 10rem):** so seven fit in one row. An eighth would wrap onto a second row alone, so pick a new layout then (two rows of four, for example).
-- **The Hermetic Writings has its own spacing on small laptops (1.6.0):** its terms are longer because they carry the source text's credit line, and a taller scene would show the cover's lettering. Its picture also sits a little higher there and on wider screens, so the hands and stars stay in view. Both rules are in `style.css`.
+- **The Hermetic Writings has its own spacing on small laptops (1.6.0):** its terms are longer because they carry the source text's credit line, and a taller scene would show the cover's lettering. Its picture also sits a little higher at every size, so the head, hands and stars stay in view (phones and tablets too since 1.7.0). The rules are in `style.css`.
 - **"Key words" counts as a look-up page (1.6.0),** like a glossary, so opening it doesn't move your place.
 - **Hymn lines in The Hermetic Writings** sit close together with wrapped lines indented, as in the EPUB. The rule is in `reader.css`.
 - **Two shape files per edge:** one for the bottom of the picture on phones, and a `-side` one for wide screens.
@@ -48,7 +52,8 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 
 ## Where things stand
 
-- **Live version:** 1.6.0, released Dec 30, 2026: The Hermetic Writings joins the shelf, seven books in all. The owner sent the finished file and said yes to making it public, with the checks run first. The release, accessibility and security checks all passed. The other six books and `reader.js` are unchanged. `reader.css` gained one line, for the new book only.
+- **Live version:** 1.7.0, released Dec 30, 2026: a much shorter shelf. The owner picked this layout from two drafts, saw the finished page at phone and laptop size, light and dark, and said yes. The release, accessibility and security checks all passed. The books, their reading pages, `reader.js` and `reader.css` are unchanged.
+- **Before that:** 1.6.0, released Dec 30, 2026: The Hermetic Writings joins the shelf, seven books in all. The owner sent the finished file and said yes to making it public, with the checks run first. The release, accessibility and security checks all passed. The other six books and `reader.js` are unchanged. `reader.css` gained one line, for the new book only.
 - **Before that:** 1.5.0, released Dec 29, 2026: The Bhagavad Gita joins the shelf, six books in all. The owner saw the page at phone and laptop size, light and dark, with a list of what would go public, and said yes. The release, accessibility and security checks all passed. The other five books and the reader's script and styles are unchanged.
 - **Before that:** 1.4.0, released Dec 29, 2026: the plain paper reader. The owner saw a private preview and said yes.
 - **Before that:** 1.3.0, released Dec 29, 2026: the books can be read on the page. The owner saw a private preview, including the one script on the reading pages, and said yes.
@@ -61,7 +66,9 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 
 ## Next up
 
-Check 1.6.0 on the live page. Done when:
+Check 1.7.0 on the live page. Done when:
+- The whole shelf fits in about a screen and a half on an iPhone.
+- Every book is one tap away, and its Read here and Download buttons still work.
 - Each book on the shelf opens and reads in the browser, on a phone and a laptop, light and dark.
 - The Continue button goes back to the same words, and Aa changes the text size, on both.
 - Every download still works, and every reading page shows the book's credits and sharing terms.

@@ -59,6 +59,8 @@ picks = re.findall(r'<li><a href="#([^"]+)"><img src="covers/([^"]+)" width="640
 shown = [(re.search(r'<li class="book[^"]*" id="([^"]+)"', b).group(1), c, re.search(r"<h3>(.*?)</h3>", b).group(1)) for b, c in zip(blocks, covers)]
 check(picks == shown and len(picks) == wall.count("<li>") and len({p[0] for p in picks}) == len(picks), "the covers up top match the books below, in the same order")
 check('id="covers"' in live and live.count('class="back" href="#covers"') == len(blocks), "every book links back to the covers")
+check(".book:not(:target) { display: none; }" in css and all(b.split("\n")[1].strip() == '<a class="back" href="#covers">All books</a>' for b in blocks), "one book shows at a time, with the way back first")
+check("No scholar or other human expert has reviewed these books" in re.sub(r"<details>.*?</details>", "", live, flags=re.S), "the no-human-review note is in view, not folded away")
 check(sorted(linked) == sorted(p.name for p in (HERE / "books").iterdir()) == sorted(BOOKS), "no missing, extra or hidden books")
 check(sorted(covers) == sorted(p.name for p in (HERE / "covers").iterdir()), "no missing or extra covers")
 versions = re.findall(r'APP_VERSION = "([\d.]+)"', page) + re.findall(r"version ([\d.]+)</p>", live)

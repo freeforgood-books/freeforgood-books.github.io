@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0 (Dec 30, 2026)
+
+A much shorter shelf. The page now opens on just the covers. Tap one and that book gets the page to itself, with an All books button to go back. On a phone, the covers page is about 1.3 screens long, down from 11.6. "How to open a book" and "Good to know" fold up until you tap them. The note that no human expert has reviewed the books always shows. Old links to a single book still work. The books, their file names, their reading pages and their sharing terms are unchanged.
+
+Tested: Chrome on Linux, headless, on a local copy (Dec 30, 2026). `check.py` passed all 106 checks, and its 2 new ones caught 2 of 2 planted mistakes. The release check passed with no leads, and the self-test passed all 57 checks at 3 sizes. The accessibility checker found nothing on the covers page, with each of the seven books picked, with both folded parts open, on all 139 reading pages, or on one chapter with the text size and page color panel open and with the dark page on, at 4 sizes. By hand, 726 checks: every cover, All books button, Read here button and download tapped at phone size, with scripts on and off, plus the Back and Forward buttons, links back from the reader, a wrong address, keyboard order and focus rings, and the layout at 19 widths at normal size, with text at 200% and with wider text spacing. The covers' lettering stays out of view at all 19 widths at normal text size. Each download is identical to its file on the shelf. The security review found no personal details, scripts or outside requests. Not yet tested: a real iPhone for this version, a Kindle or Android phone, or a screen reader.
+
 ## 1.6.0 (Dec 30, 2026)
 
 One new book at the top: The Hermetic Writings, a new translation from the Greek and Latin. The seventeen treatises of the Corpus Hermeticum and the Asclepius, with introductions, notes and key words, to read here or download. It's black and gold, from its own cover. On wide screens the covers are smaller, so all seven fit in one row. The other six books, their file names, their reading pages and their sharing terms are unchanged.

@@ -36,6 +36,7 @@ Then find the line that starts `<!-- ADD NEW BOOKS HERE`. Paste this right under
 ```html
 <!-- BOOK START: TITLE -->
 <li class="book SHORTNAME" id="SHORTNAME">
+  <a class="back" href="#covers">All books</a>
   <img class="cover" src="covers/COVER_FILE.jpg" width="640" height="1024" alt="Cover: WHAT THE PICTURE SHOWS.">
   <div class="label">
     <h3>TITLE</h3>
@@ -43,7 +44,6 @@ Then find the line that starts `<!-- ADD NEW BOOKS HERE`. Paste this right under
     <p>ONE OR TWO SHORT SENTENCES.</p>
     <p class="terms"><strong>Free to share.</strong> ANY TERMS FROM THE BOOK'S CREDITS PAGE.</p>
     <a class="get" href="books/BOOK_FILE.epub" download>Download <span class="vh">TITLE</span> <small>EPUB, SIZE MB</small></a>
-    <a class="back" href="#covers">Back to all covers</a>
   </div>
 </li>
 <!-- BOOK END -->
@@ -57,7 +57,7 @@ The new book's scene is navy and gold until it gets its own colors. Claude can a
 
 **4. Raise the version.** Near the bottom of `index.html`, change both version numbers (for example 1.2.0 → 1.3.0). Tap **Commit changes**.
 
-**5. Look.** Wait two minutes, open the shelf, and try the new Download button.
+**5. Look.** Wait two minutes, open the shelf, tap the new cover, and try its Download button.
 
 **6. Tidy up later.** Ask Claude to make the reading pages, add the Read here button, run the checks and update the README, CHANGELOG.md, PROGRESS.md and `check.py`.
 
@@ -73,8 +73,8 @@ Capital letters matter: `Book.epub` and `book.epub` are different files here.
 1. Edit, then raise the version: the APP_VERSION comment and the footer in `index.html`, the APP_VERSION comment in `selftest.html`, and the newest entry in `CHANGELOG.md`.
 2. Give a new book its Read here button (copy the line from another block), then run `python3 build_reader.py`. It stops if a book has anything it doesn't know. Run it again after any change to a book's block. Never edit `read/` by hand.
 3. Run `python3 check.py`. Add a new book's SHA-256 to its list only after matching it to the owner's file.
-4. Run the owner's release check, with `selftest.html` as the extra page (no `--click`, since the shelf has no buttons to press), and the accessibility checker on every page in `read/`, plus one chapter with `--click '#r-aa'` for the settings panel, and once more adding `--click '#r-dark'` for the dark page, then the accessibility and security reviews. Every line should pass.
-5. Take before and after screenshots at phone and desktop size, light and dark.
+4. Run the owner's release check, with `selftest.html` as the extra page (no `--click` needed), and the accessibility checker on `index.html` with each book picked (`index.html#lotus` and so on), once more with both folded parts open (`--click '#open' --click '#about'`), on every page in `read/`, plus one chapter with `--click '#r-aa'` for the settings panel, and once more adding `--click '#r-dark'` for the dark page, then the accessibility and security reviews. Every line should pass.
+5. Take before and after screenshots at phone, tablet and desktop size, light and dark: the covers, and at least two books picked.
 6. Update the README (book table and Tested on), `CHANGELOG.md` and `PROGRESS.md`.
 7. Show the owner the page and the book list. Wait for a yes.
 8. Push through the owner's push check. Confirm the tag workflow passed and the pushed files match the tested ones. If `reader.js` or `reader.css` changed, ask the owner to run `/selftest.html` on an iPhone.
