@@ -73,7 +73,11 @@ Capital letters matter: `Book.epub` and `book.epub` are different files here.
 1. Edit, then raise the version: the APP_VERSION comment and the footer in `index.html`, the APP_VERSION comment in `selftest.html`, and the newest entry in `CHANGELOG.md`.
 2. Give a new book its Read here button (copy the line from another block), then run `python3 build_reader.py`. It stops if a book has anything it doesn't know. Run it again after any change to a book's block. Never edit `read/` by hand.
 3. Run `python3 check.py`. Add a new book's SHA-256 to its list only after matching it to the owner's file.
-4. Run the owner's release check, with `selftest.html` as the extra page (no `--click` needed), and the accessibility checker on `index.html` with each book picked (`index.html#lotus` and so on), once more with both folded parts open (`--click '#open' --click '#about'`), on every page in `read/`, plus one chapter with `--click '#r-aa'` for the settings panel, and once more adding `--click '#r-dark'` for the dark page, then the accessibility and security reviews. Every line should pass.
+4. Run the owner's release check, with `selftest.html` as the extra page (no `--click` needed). Then the accessibility checker:
+   - every time: `index.html` with each book picked (`index.html#lotus` and so on), once more with both folded parts open (`--click '#open' --click '#about'`), and one chapter with `--click '#r-aa'` for the settings panel, then again adding `--click '#r-dark'` for the dark page.
+   - every page in `read/`, if the release changes anything in `read/`, `reader.css`, `reader.js` or `fonts/`, or changes or removes a line in `colors.css` that the reader uses. A new book counts: check its pages, and all the others too if any of those shared files changed. When unsure, run them all, in batches of about 30 (roughly 9 minutes in all).
+
+   Then the accessibility and security reviews. Every line should pass.
 5. Take before and after screenshots at phone, tablet and desktop size, light and dark: the covers, and at least two books picked.
 6. Update the README (book table and Tested on), `CHANGELOG.md` and `PROGRESS.md`.
 7. Show the owner the page and the book list. Wait for a yes.
