@@ -168,6 +168,8 @@ article :is(th, td) { border: 1px solid color-mix(in srgb, var(--text) 55%, tran
 [data-book="gospels"] blockquote { border: 0; }
 .poem { margin: .4em 0; }
 .poem p { padding-left: 1.5em; text-indent: -1.5em; }
+/* Hymns: one line each, like the book */
+[data-book="hermetic"] blockquote p { margin: 0; padding-left: 1.5em; text-indent: -1.5em; }
 /* Other alphabets */
 .he { font-family: "Cardo Hebrew", "Times New Roman", serif; font-size: 1.05em; }
 .grc { font-family: "Cardo Greek", "Times New Roman", serif; }

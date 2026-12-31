@@ -121,8 +121,15 @@ footer { margin-top: 2.5rem; padding: 1.5rem 0 calc(1.75rem + env(safe-area-inse
 
 /* ---- wider screens: covers in a row, and each picture beside its words ---- */
 @media (min-width: 40rem) {
-  .wall { grid-template-columns: repeat(auto-fit, minmax(8rem, 10rem)); gap: 1.75rem; }
+  .wall { grid-template-columns: repeat(auto-fit, minmax(8rem, 8.25rem)); gap: 1.75rem; }
   dl { grid-template-columns: 1fr 1fr; }
+}
+/* Keeps the hands and stars at the top of this cover in view */
+@media (min-width: 72rem) { .hermetic .cover.cover { object-position: 50% 71%; } }
+/* This book has more words, so on small laptops they sit closer, to keep the cover's lettering out of view */
+@media (min-width: 72rem) and (max-width: 87.5rem) {
+  .hermetic .label.label { gap: .55rem; padding-right: 1.5rem; padding-left: 2.5rem; }
+  .hermetic h3 { font-size: 2.5rem; }
 }
 /* The picture stays a bit wider than tall, so the lettering on the cover stays out of view */
 @media (min-width: 72rem) {

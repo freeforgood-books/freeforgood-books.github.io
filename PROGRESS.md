@@ -29,8 +29,11 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 - **Look (1.1.0):** the owner asked for three draft looks combined into one clean, elegant page. Covers first, then one scene per book: cover art across the page, the book's own colors, and an edge in its own shape. Light and dark follow the device.
 - **Picking a book is a plain link** to its scene, so it needs no script. `check.py` makes sure the covers up top match the books below.
 - **The scene is the cover file, cropped by the page:** a new book needs only one picture. The crop keeps the cover's lettering out of view, so on wide screens the picture must stay wider than tall.
-- **Navy and gold is now the fallback** for a book with no colors of its own yet. The owner picked it for A Practical Stoic Guide, since it suits the stormy sea cover. The Bhagavad Gita has green and gold from its own cover, so the two don't look alike side by side (1.5.0). The two icons stay navy and gold.
-- **Covers up to 10rem wide on wide screens (1.5.0, was 12rem):** so six fit in one row.
+- **Navy and gold is now the fallback** for a book with no colors of its own yet. The owner picked it for A Practical Stoic Guide, since it suits the stormy sea cover. The Bhagavad Gita has green and gold from its own cover, so the two don't look alike side by side (1.5.0). The Hermetic Writings is black and gold on a pale sand color, or gold on near-black in dark mode (1.6.0). The two icons stay navy and gold.
+- **Covers up to 8.25rem wide on wide screens (1.6.0, was 10rem):** so seven fit in one row. An eighth would wrap onto a second row alone, so pick a new layout then (two rows of four, for example).
+- **The Hermetic Writings has its own spacing on small laptops (1.6.0):** its terms are longer because they carry the source text's credit line, and a taller scene would show the cover's lettering. Its picture also sits a little higher there and on wider screens, so the hands and stars stay in view. Both rules are in `style.css`.
+- **"Key words" counts as a look-up page (1.6.0),** like a glossary, so opening it doesn't move your place.
+- **Hymn lines in The Hermetic Writings** sit close together with wrapped lines indented, as in the EPUB. The rule is in `reader.css`.
 - **Two shape files per edge:** one for the bottom of the picture on phones, and a `-side` one for wide screens.
 - **Credit:** "Written and translated by Claude, an AI". The owner picked it.
 - **Newest first:** a new book goes at the top. The first four are in the order they were started, newest first, since all were finished the same day.
@@ -45,18 +48,19 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 
 ## Where things stand
 
-- **Live version:** 1.5.0, released Dec 29, 2026: The Bhagavad Gita joins the shelf, six books in all. The owner saw the page at phone and laptop size, light and dark, with a list of what would go public, and said yes. The release, accessibility and security checks all passed. The other five books and the reader's script and styles are unchanged.
+- **Live version:** 1.6.0, released Dec 30, 2026: The Hermetic Writings joins the shelf, seven books in all. The owner sent the finished file and said yes to making it public, with the checks run first. The release, accessibility and security checks all passed. The other six books and `reader.js` are unchanged. `reader.css` gained one line, for the new book only.
+- **Before that:** 1.5.0, released Dec 29, 2026: The Bhagavad Gita joins the shelf, six books in all. The owner saw the page at phone and laptop size, light and dark, with a list of what would go public, and said yes. The release, accessibility and security checks all passed. The other five books and the reader's script and styles are unchanged.
 - **Before that:** 1.4.0, released Dec 29, 2026: the plain paper reader. The owner saw a private preview and said yes.
 - **Before that:** 1.3.0, released Dec 29, 2026: the books can be read on the page. The owner saw a private preview, including the one script on the reading pages, and said yes.
 - **Before that:** 1.2.0, released Dec 28, 2026: A Practical Stoic Guide joins the shelf, five books in all. The owner saw the page at phone and laptop size, light and dark, with the book list, and said yes. The release, accessibility and security checks all passed. The other four books are unchanged.
 - **Confirmed after the push (Dec 29, 2026):** the v1.5.0 tag is on the release commit, the files on GitHub match the tested ones byte for byte, and in a cloud browser the live page shows all six books, the new book's pages open, and the live self-test passes all 57 checks. The owner ran the 1.4.0 self-test on a real iPhone, where it passed all 57; the reader's script and styles are the same in 1.5.0.
-- **Open:** trying the six downloads on the live page.
+- **Open:** the self-test on a real iPhone for 1.6.0, and trying the seven downloads on the live page.
 - **Monthly security sweep:** this repo isn't in it yet. The owner has been asked.
 - **Not checked:** a Kindle or Android phone, and a real screen reader. On the iPhone, only the self-test has been run.
 
 ## Next up
 
-Check 1.5.0 on the live page. Done when:
+Check 1.6.0 on the live page. Done when:
 - Each book on the shelf opens and reads in the browser, on a phone and a laptop, light and dark.
 - The Continue button goes back to the same words, and Aa changes the text size, on both.
 - Every download still works, and every reading page shows the book's credits and sharing terms.

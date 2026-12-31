@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 (Dec 30, 2026)
+
+One new book at the top: The Hermetic Writings, a new translation from the Greek and Latin. The seventeen treatises of the Corpus Hermeticum and the Asclepius, with introductions, notes and key words, to read here or download. It's black and gold, from its own cover. On wide screens the covers are smaller, so all seven fit in one row. The other six books, their file names, their reading pages and their sharing terms are unchanged.
+
+Tested: Chrome on Linux, headless, on a local copy (Dec 30, 2026). `check.py` passed all 104 checks, including every chapter of the new book matching its EPUB word for word, and caught 10 of 10 planted mistakes. The release check passed with no leads, and the self-test passed all 57 checks at 3 sizes. The accessibility checker found nothing on all 140 pages, at 4 sizes in light and dark, or on 3 of the new book's chapters with the text size and page color panel open and with the dark page on. By hand, 690 checks: the new scene's 8 color pairs (lowest 7.8 to 1), text at 200% and wider text spacing on the shelf at 13 widths and on every page of the new book at 8, keyboard order and focus rings, all seven covers, back links, Read here buttons and downloads tapped at phone size, the new book paged through to the end with its source credit on every page, and its saved place, text size, dark page and Forget it button. The cover's lettering stays out of view at 14 widths at normal text size. The reader's lettering has every letter the book uses. Each download is identical to its file on the shelf. The new book matches the owner's finished file, passes EPUBCheck with no errors or warnings, and has no personal details, scripts or outside requests inside. Not yet tested: a real iPhone for this version (the reader's script hasn't changed since 1.4.0, which passed there), a Kindle or Android phone, or a screen reader.
+
 ## 1.5.0 (Dec 29, 2026)
 
 One new book at the top: The Bhagavad Gita, a new translation from the Sanskrit. All 700 verses, with notes, a glossary and a 30-day reading plan, to read here or download. It has its own green and gold colors. On wide screens the covers are slightly smaller, so all six fit in one row. The other five books, their file names, their reading pages and their sharing terms are unchanged.

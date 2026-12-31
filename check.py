@@ -12,6 +12,7 @@ BOOKS = {
     "Psalms_and_Proverbs.epub": "20671f08cbc5d9ef785f9074e8280452598cb25dc02f7d533ebec1453e00cf20",
     "The_Bhagavad_Gita.epub": "5514a6e49580bf3eff6d0506550d2eac3a48e11784312e81993b5ec6a175e41e",
     "The_Four_Gospels.epub": "b21e82673e0b61478dc59e13b903f4e7d002f02d4e0a245577485d6dfa6eb6cb",
+    "The_Hermetic_Writings.epub": "4c63bfc563bbd105b49c9e16fbe0be77fef9e750becafa6da841c52d4e6e5217",
     "The_Lotus_Sutra_A_New_Translation_from_the_Chinese.epub": "df42fde6652bda0cad0c7706a7846ba7173e6300b8847285de53ff1d8673bb2a",
     "World_Religions.epub": "70344d0c49702266d806f950eeec0cca4e38bad82bad15206c71946379d04597",
 }
@@ -132,7 +133,7 @@ check(f'content="{lock}"' in selftest and re.findall(r"<script[^>]*>", selftest)
 reach = r"innerHTML|outerHTML|insertAdjacent|document\.write|\beval\b|Function\(|fetch|XMLHttp|WebSocket|EventSource|sendBeacon|import|cookie|indexedDB|https?:|localStorage\.clear|new Image|window\.open"
 check(not re.search(reach, (HERE / "reader.js").read_text(encoding="utf-8")), "reader.js can't send, load or build anything from saved data")
 starts = {p: re.search(r'data-page="([^"]*)"', p.read_text(encoding="utf-8")) for p in pages}
-quiet = {"index.html", "copyright-and-credits.html", "glossary.html", "answer-key.html"}
+quiet = {"index.html", "copyright-and-credits.html", "glossary.html", "key-words.html", "answer-key.html"}
 check(all((m is None) == (p.name in quiet) and (m is None or m.group(1) == p.name) for p, m in starts.items()), "every chapter keeps your place, and look-up pages don't")
 check(not any("//" in f or f.startswith("data:") or not (p.parent / f).is_file() for p, r in pages.items() for f in r.files), "the reader loads only its own files, and all exist")
 check(all(len(r.ids) == len(set(r.ids)) for r in pages.values()), "no repeated anchors")

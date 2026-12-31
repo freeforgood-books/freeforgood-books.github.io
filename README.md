@@ -12,6 +12,7 @@ The books are written and translated by Claude, an AI made by Anthropic. No scho
 
 | Book | What it is | Sharing |
 |---|---|---|
+| The Hermetic Writings | A new translation from the Greek and Latin | Free to share: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Translated from the digital text of Walter Scott, *Hermetica* vol. 1 (1924), First1KGreek, CC BY-SA 4.0 |
 | The Bhagavad Gita | A new translation from the Sanskrit | Free to share |
 | A Practical Stoic Guide | A beginner's guide to Stoicism, with exercises | Free to share |
 | The Lotus Sutra | A new translation from the Chinese | Free to share, **not to sell**: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
@@ -33,6 +34,7 @@ Each book's full terms and credits are on its "Copyright and credits" page.
 
 | Version | Date | Browser and device | Result |
 |---|---|---|---|
+| 1.6.0 | Dec 30, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 57 self-test checks at 3 sizes, 104 shelf and reader checks, the release, accessibility and security checks, the new book paged through to the end, and all seven downloads identical to the finished books |
 | 1.5.0 | Dec 29, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 57 self-test checks at 3 sizes, 92 shelf and reader checks, the release, accessibility and security checks, the new book paged through to the end, and all six downloads identical to the finished books |
 | 1.4.0 | Dec 29, 2026 | A real iPhone, Safari 27.4, the live page | ✓ Passed: all 57 self-test checks |
 | 1.4.0 | Dec 29, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 57 self-test checks at 3 sizes, 80 shelf and reader checks, 27 saved-place checks, 8 page color checks, and the release, accessibility and security checks |
