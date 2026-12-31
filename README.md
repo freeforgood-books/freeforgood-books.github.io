@@ -34,6 +34,7 @@ Each book's full terms and credits are on its "Copyright and credits" page.
 
 | Version | Date | Browser and device | Result |
 |---|---|---|---|
+| 1.6.0 | Dec 30, 2026 | A real iPhone, Safari 27.4, the live page | ✓ Passed: all 57 self-test checks |
 | 1.6.0 | Dec 30, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 57 self-test checks at 3 sizes, 104 shelf and reader checks, the release, accessibility and security checks, the new book paged through to the end, and all seven downloads identical to the finished books |
 | 1.5.0 | Dec 29, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 57 self-test checks at 3 sizes, 92 shelf and reader checks, the release, accessibility and security checks, the new book paged through to the end, and all six downloads identical to the finished books |
 | 1.4.0 | Dec 29, 2026 | A real iPhone, Safari 27.4, the live page | ✓ Passed: all 57 self-test checks |
