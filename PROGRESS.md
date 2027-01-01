@@ -68,6 +68,7 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 - **Before that:** 1.4.0, released Dec 29, 2026: the plain paper reader. The owner saw a private preview and said yes.
 - **Before that:** 1.3.0, released Dec 29, 2026: the books can be read on the page. The owner saw a private preview, including the one script on the reading pages, and said yes.
 - **Before that:** 1.2.0, released Dec 28, 2026: A Practical Stoic Guide joins the shelf, five books in all. The owner saw the page at phone and laptop size, light and dark, with the book list, and said yes. The release, accessibility and security checks all passed. The other four books are unchanged.
+- **Confirmed after the 1.9.0 push (Jan 1, 2027):** the v1.9.0 tag is on the release commit, and the files on GitHub match the tested ones byte for byte. In a cloud browser, the live page shows all eight covers in the new layout, the new book opens and reads, its EPUB downloads, and the live self-test passes all 60 checks. The self-test wasn't run on an iPhone for this version, since the reader's script and styles are the same as in 1.8.0, which passed there.
 - **Confirmed after the 1.8.0 push (Dec 30, 2026):** the v1.8.0 tag is on the release commit, the files on GitHub match the tested ones byte for byte, and the live covers page and a live chapter show the new look in a cloud browser. The live self-test passed all 60 checks on a real iPhone (Safari 27.4).
 - **Confirmed after the 1.7.0 push (Dec 30, 2026):** the v1.7.0 tag is on the release commit, the files on GitHub match the tested ones byte for byte, and a book opens from its own link on the live page in a cloud browser. The live self-test passed all 57 checks on a real iPhone (Safari 27.4). It checks the reading pages, not the shelf.
 - **Measure phone length at 402 by 654 with 17px text:** that's what Safari shows on the owner's iPhone with its bars up. At that size the 1.7.0 covers page is about 1.9 screens (was about 16.4), and the last cover ends at about 1.25. The preview's "1.3 screens" used the full screen height and 16px text, so it was too low.
@@ -79,11 +80,7 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 
 ## Next up
 
-Check 1.9.0 on the live page. Done when:
-- Many Lamps, One Light opens, reads and downloads from the live page.
-- All eight covers show, beside the page name on a laptop.
-
-Also left from 1.8.0:
+Left from 1.8.0:
 - The whole shelf fits in about a screen and a half on an iPhone. (All the covers do. The whole page, with the notes under them, is about 1.9. The owner has been asked whether to trim it.)
 - Every book is one tap away, and its Read here and Download buttons still work.
 - Each book on the shelf opens and reads in the browser, on a phone and a laptop, light and dark.
