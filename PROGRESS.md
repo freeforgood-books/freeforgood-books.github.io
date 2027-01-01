@@ -30,7 +30,7 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 - **One book at a time (1.7.0):** the owner found the page too long to scroll. Now it opens on just the covers, and the picked book gets the page to itself, with an "All books" button on its picture. Picking a book is still a plain link to its scene (like `#lotus`), and `style.css` shows only that one, so it needs no script, old links keep working, and the Back button works. `check.py` makes sure the covers match the books, in order.
 - **The page name stays for screen readers (1.7.0)** when a book is picked, so every view has a main heading. Browsers too old for `:has()` show the covers above the picked book.
 - **Help is folded, the review note isn't (1.7.0):** "How to open a book" and "Good to know" open with a tap. The line saying no human expert has reviewed the books always shows, and `check.py` makes sure.
-- **The full reading-page accessibility check runs only when a release touches those pages (Dec 30, 2026):** the owner okayed it, since it checks all 139 pages and most releases don't change them. The exact rule is in `how-to-update.md`.
+- **The full reading-page accessibility check runs only when a release touches those pages (Dec 30, 2026):** the owner okayed it, since it checks every page (156 now) and most releases don't change them. The exact rule is in `how-to-update.md`.
 - **Gallery colors (1.8.0):** the owner wanted the covers to stand out more, and picked this from three drafts (the others were a midnight blue and a wooden shelf). The shelf is warm cream, or warm charcoal on a dark device, with deeper shadows behind the covers and a thin light edge around them in dark mode. Each book's own page keeps its colors. The values are at the top of `colors.css`.
 - **Next and Previous are real buttons (1.8.0),** Next solid and Previous outlined, since the owner found the old links too easy to miss.
 - **Arrows in the reader's bar (1.8.0):** the owner chose them so chapters can be changed without scrolling to the end. They carry a mark (`#r-look` ahead, `#r-here` back) that `reader.js` reads and removes. Looking ahead doesn't move your place until you scroll, and going back finds your words again, so a tap by mistake costs nothing. The big Next button still moves your place right away.
@@ -39,7 +39,10 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 - **Shorter pictures on tablets (1.7.0),** so the buttons sit higher.
 - **The scene is the cover file, cropped by the page:** a new book needs only one picture. The crop keeps the cover's lettering out of view, so on wide screens the picture must stay wider than tall.
 - **Navy and gold is now the fallback** for a book with no colors of its own yet. The owner picked it for A Practical Stoic Guide, since it suits the stormy sea cover. The Bhagavad Gita has green and gold from its own cover, so the two don't look alike side by side (1.5.0). The Hermetic Writings is black and gold on a pale sand color, or gold on near-black in dark mode (1.6.0). The two icons stay navy and gold.
-- **Covers up to 8.25rem wide on wide screens (1.6.0, was 10rem):** so seven fit in one row. An eighth would wrap onto a second row alone, so pick a new layout then (two rows of four, for example).
+- **Covers beside the page name on wide screens, in two rows of four (1.9.0):** with an eighth book, one row no longer fit. The owner picked this from three drafts (the others were one row of eight smaller covers, and two rows of bigger covers with some scrolling). Covers stay up to 8.25rem wide, and all eight fit on a laptop screen without scrolling. Tablets get two rows of four as well. A ninth book starts a third row, which still fits beside the name. With very large text the covers drop below the name.
+- **Many Lamps, One Light is peach and plum (1.9.0),** from its own cover, or amber on deep plum in dark mode.
+- **"Timeline of voices" and "By tradition" count as look-up pages (1.9.0),** so opening them doesn't move your place.
+- **No thin line under the pictures (1.9.0):** on wide screens the curved edge runs a pixel past the scene and is cut off there. Without that, rounding showed a faint line of the picture at some widths.
 - **The Hermetic Writings has its own spacing on small laptops (1.6.0):** its terms are longer because they carry the source text's credit line, and a taller scene would show the cover's lettering. Its picture also sits a little higher at every size, so the head, hands and stars stay in view (phones and tablets too since 1.7.0). The rules are in `style.css`.
 - **"Key words" counts as a look-up page (1.6.0),** like a glossary, so opening it doesn't move your place.
 - **Hymn lines in The Hermetic Writings** sit close together with wrapped lines indented, as in the EPUB. The rule is in `reader.css`.
@@ -57,7 +60,8 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 
 ## Where things stand
 
-- **Live version:** 1.8.0, released Dec 30, 2026: new shelf colors, bigger Next and Previous buttons, and arrows in the reader's bar. The owner picked each from drafts and saw pictures of the page. The release, accessibility and security checks all passed. The books are unchanged.
+- **Live version:** 1.9.0, released Jan 1, 2027: Many Lamps, One Light joins the shelf, eight books in all, with a new layout for wide screens. It waited for this date because of one 1931 translation it quotes (Trotter's Pascal), now in the public domain in the United States. The owner saw the page at phone and laptop size, light and dark, with a list of what would go public, picked the layout, and said yes. The release, accessibility and security checks all passed. The other seven books, `reader.js` and `reader.css` are unchanged.
+- **Before that:** 1.8.0, released Dec 30, 2026: new shelf colors, bigger Next and Previous buttons, and arrows in the reader's bar. The owner picked each from drafts and saw pictures of the page. The release, accessibility and security checks all passed. The books are unchanged.
 - **Before that:** 1.7.0, released Dec 30, 2026: a much shorter shelf. The owner picked this layout from two drafts, saw the finished page at phone and laptop size, light and dark, and said yes. The release, accessibility and security checks all passed. The books, their reading pages, `reader.js` and `reader.css` are unchanged.
 - **Before that:** 1.6.0, released Dec 30, 2026: The Hermetic Writings joins the shelf, seven books in all. The owner sent the finished file and said yes to making it public, with the checks run first. The release, accessibility and security checks all passed. The other six books and `reader.js` are unchanged. `reader.css` gained one line, for the new book only.
 - **Before that:** 1.5.0, released Dec 29, 2026: The Bhagavad Gita joins the shelf, six books in all. The owner saw the page at phone and laptop size, light and dark, with a list of what would go public, and said yes. The release, accessibility and security checks all passed. The other five books and the reader's script and styles are unchanged.
@@ -69,13 +73,17 @@ Where things live: the shelf is `index.html` and `style.css`. The reading pages 
 - **Measure phone length at 402 by 654 with 17px text:** that's what Safari shows on the owner's iPhone with its bars up. At that size the 1.7.0 covers page is about 1.9 screens (was about 16.4), and the last cover ends at about 1.25. The preview's "1.3 screens" used the full screen height and 16px text, so it was too low.
 - **Confirmed after the 1.6.0 push (Dec 30, 2026):** the v1.6.0 tag is on the release commit, the files on GitHub match the tested ones byte for byte, the live shelf shows all seven books, and the new book's opening page loads. The live self-test passed all 57 checks on a real iPhone (Safari 27.4).
 - **Confirmed after the 1.5.0 push (Dec 29, 2026):** the v1.5.0 tag is on the release commit, the files on GitHub match the tested ones byte for byte, and in a cloud browser the live page shows all six books, the new book's pages open, and the live self-test passes all 57 checks. The owner ran the 1.4.0 self-test on a real iPhone, where it passed all 57; the reader's script and styles are the same in 1.5.0.
-- **Open:** trying the seven downloads on the live page.
+- **Open:** trying the eight downloads on the live page.
 - **Monthly security sweep:** this repo isn't in it yet. The owner has been asked.
 - **Not checked:** a Kindle or Android phone, and a real screen reader. On the iPhone, only the self-test has been run.
 
 ## Next up
 
-Check 1.8.0 on the live page. Done when:
+Check 1.9.0 on the live page. Done when:
+- Many Lamps, One Light opens, reads and downloads from the live page.
+- All eight covers show, beside the page name on a laptop.
+
+Also left from 1.8.0:
 - The whole shelf fits in about a screen and a half on an iPhone. (All the covers do. The whole page, with the notes under them, is about 1.9. The owner has been asked whether to trim it.)
 - Every book is one tap away, and its Read here and Download buttons still work.
 - Each book on the shelf opens and reads in the browser, on a phone and a laptop, light and dark.
@@ -85,4 +93,4 @@ Check 1.8.0 on the live page. Done when:
 Also left from 1.2.0:
 - Each file downloaded from the live page is identical to the owner's finished EPUB. (The files on GitHub already match.)
 
-Then: one more book is waiting, and can't go up before January 1, 2027. The owner has it, with its cover and page block ready. Its block needs a Read here button, and `build_reader.py` has to run after its files are in.
+No books are waiting.

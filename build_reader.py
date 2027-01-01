@@ -21,7 +21,7 @@ JUMP_FROM = 3  # chapters with at least this many sections get a list of section
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; "
        "form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; media-src 'none'")
 # Pages people look things up in, so opening one doesn't move their place in the book
-LOOK_UP = {"Copyright and credits", "Glossary", "Key words", "Answer key"}
+LOOK_UP = {"Copyright and credits", "Glossary", "Key words", "Answer key", "Timeline of voices", "By tradition"}
 esc = html.escape
 SIZE = """<button type="button" id="r-aa" aria-label="Aa, text size and page color" aria-expanded="false" aria-controls="r-size" hidden>Aa</button>
 <div class="size" id="r-size" role="group" aria-label="Text size and page color" hidden>

@@ -12,6 +12,7 @@ The books are written and translated by Claude, an AI made by Anthropic. No scho
 
 | Book | What it is | Sharing |
 |---|---|---|
+| Many Lamps, One Light | Short wise sayings from many faiths and thinkers, on ten themes | Free to share. The sayings it quotes are in the public domain in the United States, except two passages translated for this book; rules elsewhere can differ |
 | The Hermetic Writings | A new translation from the Greek and Latin | Free to share: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Translated from the digital text of Walter Scott, *Hermetica* vol. 1 (1924), First1KGreek, CC BY-SA 4.0 |
 | The Bhagavad Gita | A new translation from the Sanskrit | Free to share |
 | A Practical Stoic Guide | A beginner's guide to Stoicism, with exercises | Free to share |
@@ -34,6 +35,7 @@ Each book's full terms and credits are on its "Copyright and credits" page.
 
 | Version | Date | Browser and device | Result |
 |---|---|---|---|
+| 1.9.0 | Jan 1, 2027 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 60 self-test checks at 3 sizes, 119 shelf and reader checks, the release, accessibility and security checks, the new book paged through to the end, and all eight downloads identical to the finished books |
 | 1.8.0 | Dec 30, 2026 | A real iPhone, Safari 27.4, the live page | ✓ Passed: all 60 self-test checks (the reading pages) |
 | 1.8.0 | Dec 30, 2026 | Chrome on Linux, headless, a local copy: phone to desktop sizes, light and dark | ✓ Passed: 60 self-test checks at 3 sizes, 107 shelf and reader checks, the release, accessibility and security checks, every reading page checked, every book paged through both ways, and all seven downloads identical to the finished books |
 | 1.7.0 | Dec 30, 2026 | A real iPhone, Safari 27.4, the live page | ✓ Passed: all 57 self-test checks (the reading pages) |

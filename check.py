@@ -9,6 +9,7 @@ HERE = Path(__file__).resolve().parent
 # SHA-256 of each finished EPUB, exactly as the owner delivered it
 BOOKS = {
     "A_Practical_Stoic_Guide.epub": "795ef76b2df13c102f0e463d12f229301fbed93b841795c0b686cb87ad2d3b2b",
+    "Many_Lamps_One_Light.epub": "20c849733d988cbf10d233ebaba6a6998642cd66c53a25535a9e4f91e4f6b13f",
     "Psalms_and_Proverbs.epub": "20671f08cbc5d9ef785f9074e8280452598cb25dc02f7d533ebec1453e00cf20",
     "The_Bhagavad_Gita.epub": "5514a6e49580bf3eff6d0506550d2eac3a48e11784312e81993b5ec6a175e41e",
     "The_Four_Gospels.epub": "b21e82673e0b61478dc59e13b903f4e7d002f02d4e0a245577485d6dfa6eb6cb",
@@ -135,7 +136,7 @@ check(f'content="{lock}"' in selftest and re.findall(r"<script[^>]*>", selftest)
 reach = r"innerHTML|outerHTML|insertAdjacent|document\.write|\beval\b|Function\(|fetch|XMLHttp|WebSocket|EventSource|sendBeacon|import|cookie|indexedDB|https?:|localStorage\.clear|new Image|window\.open"
 check(not re.search(reach, (HERE / "reader.js").read_text(encoding="utf-8")), "reader.js can't send, load or build anything from saved data")
 starts = {p: re.search(r'data-page="([^"]*)"', p.read_text(encoding="utf-8")) for p in pages}
-quiet = {"index.html", "copyright-and-credits.html", "glossary.html", "key-words.html", "answer-key.html"}
+quiet = {"index.html", "copyright-and-credits.html", "glossary.html", "key-words.html", "answer-key.html", "timeline-of-voices.html", "by-tradition.html"}
 check(all((m is None) == (p.name in quiet) and (m is None or m.group(1) == p.name) for p, m in starts.items()), "every chapter keeps your place, and look-up pages don't")
 check(not any("//" in f or f.startswith("data:") or not (p.parent / f).is_file() for p, r in pages.items() for f in r.files), "the reader loads only its own files, and all exist")
 check(all(len(r.ids) == len(set(r.ids)) for r in pages.values()), "no repeated anchors")

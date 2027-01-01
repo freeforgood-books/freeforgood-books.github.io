@@ -152,8 +152,15 @@ footer { padding: 1rem 0 calc(1.75rem + env(safe-area-inset-bottom)); }
 
 /* ---- wider screens: covers in a row, and each picture beside its words ---- */
 @media (min-width: 40rem) {
-  .wall { grid-template-columns: repeat(auto-fit, minmax(8rem, 8.25rem)); gap: 1.75rem; }
+  .wall { grid-template-columns: repeat(4, minmax(0, 8.25rem)); gap: 1.75rem; }
   dl { grid-template-columns: 1fr 1fr; }
+}
+/* Wide screens: the covers stand beside the page name. With very large text they drop below it */
+@media (min-width: 65rem) {
+  header > .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 3.5rem; }
+  .hello { flex: 1 1 17rem; }
+  header nav { flex: 0 1 38.25rem; margin-top: 0; }
+  h1 { font-size: clamp(3rem, 5vw, 4.6rem); }
 }
 /* Tablets: a shorter picture, so the buttons aren't far down */
 @media (min-width: 40rem) and (max-width: 71.99rem) { .cover { aspect-ratio: 640 / 430; object-position: 50% 72%; } }
@@ -169,8 +176,7 @@ footer { padding: 1rem 0 calc(1.75rem + env(safe-area-inset-bottom)); }
 /* The picture stays a bit wider than tall, so the lettering on the cover stays out of view */
 @media (min-width: 72rem) {
   header { padding-top: 3rem; }
-  nav { margin-top: 2rem; }
-  .book { display: grid; grid-template-columns: 1.3fr 1fr; min-height: 47vw; }
+  .book { display: grid; grid-template-columns: 1.3fr 1fr; min-height: 47vw; overflow: hidden; }
   .cover { height: 0; min-height: 100%; aspect-ratio: auto; object-position: 50% 76%; }
   .label { justify-content: center; gap: .8rem; padding: 1.25rem max(2.5rem, env(safe-area-inset-right)) 1.25rem 3rem; }
   h3 { font-size: clamp(2.5rem, 4vw, 4.25rem); }
@@ -179,7 +185,7 @@ footer { padding: 1rem 0 calc(1.75rem + env(safe-area-inset-bottom)); }
   .label::before {
     max-width: none;
     top: 0;
-    bottom: 0;
+    bottom: -1px; /* a hair past the end, cut off by .book, so no thin line of picture shows there */
     left: auto;
     right: calc(100% - 1px);
     width: var(--edge-h);
