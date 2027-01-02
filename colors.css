@@ -32,6 +32,7 @@
    ground, words, title, button, button words; then the edge shape and its height.
    A book with no color name of its own gets the navy and gold set. */
 .book     { --ground: #e3eafb; --ink: #14213d; --title: #1d3f94; --btn: #1d3f94; --btn-ink: #ffffff; --edge: url(edges/hills.svg); --side: url(edges/hills-side.svg); --edge-h: 48px; }
+.principles { --ground: #c8f0e6; --ink: #16194a; --title: #9c1c2b; --btn: #1b1f55; --btn-ink: #ffffff; }
 .lamps    { --ground: #ffdfc6; --ink: #2b0d33; --title: #6b1a6e; --btn: #6b1a6e; --btn-ink: #ffffff; }
 .hermetic { --ground: #eee6da; --ink: #17111f; --title: #7c2247; --btn: #17111f; --btn-ink: #ffd766; }
 .gita     { --ground: #e6f0cc; --ink: #14301f; --title: #215a2b; --btn: #17502f; --btn-ink: #ffffff; }
@@ -41,6 +42,7 @@
 .religions { --ground: #ffe7ad; --ink: #33203a; --title: #7a3200; --btn: #33203a; --btn-ink: #ffd67a; --edge: url(edges/beads.svg); --side: url(edges/beads-side.svg); --edge-h: 20px; }
 @media (prefers-color-scheme: dark) {
   .book     { --ground: #14224a; --ink: #edf0fa; --title: #e9bf5b; --btn: #e9bf5b; --btn-ink: #10204a; }
+  .principles { --ground: #0f2c49; --ink: #e9fbf8; --title: #7ff0e6; --btn: #7ff0e6; --btn-ink: #0f2c49; }
   .lamps    { --ground: #3a1145; --ink: #fff0e0; --title: #ffb45e; --btn: #ffb45e; --btn-ink: #3a1145; }
   .hermetic { --ground: #17111f; --ink: #fff6e0; --title: #ffd766; --btn: #ffd766; --btn-ink: #17111f; }
   .gita     { --ground: #133a20; --ink: #eef6dc; --title: #ffc93c; --btn: #ffc93c; --btn-ink: #133a20; }

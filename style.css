@@ -150,17 +150,17 @@ dt { font-family: Marcellus, Optima, Palatino, serif; font-size: 1.3rem; }
 dd { margin: .15rem 0 0; max-width: 40rem; overflow-wrap: anywhere; }
 footer { padding: 1rem 0 calc(1.75rem + env(safe-area-inset-bottom)); }
 
-/* ---- wider screens: covers in a row, and each picture beside its words ---- */
+/* ---- wider screens: covers five in a row, and each picture beside its words ---- */
 @media (min-width: 40rem) {
-  .wall { grid-template-columns: repeat(4, minmax(0, 8.25rem)); gap: 1.75rem; }
+  .wall { grid-template-columns: repeat(5, minmax(0, 8.25rem)); gap: min(1.25rem, 2.6vw); }
   dl { grid-template-columns: 1fr 1fr; }
 }
 /* Wide screens: the covers stand beside the page name. With very large text they drop below it */
 @media (min-width: 65rem) {
-  header > .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 3.5rem; }
+  header > .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; }
   .hello { flex: 1 1 17rem; }
-  header nav { flex: 0 1 38.25rem; margin-top: 0; }
-  h1 { font-size: clamp(3rem, 5vw, 4.6rem); }
+  header nav { flex: 0 1 min(46.25rem, 58vw); margin-top: 0; }
+  h1 { font-size: clamp(3rem, 4.4vw, 4rem); }
 }
 /* Tablets: a shorter picture, so the buttons aren't far down */
 @media (min-width: 40rem) and (max-width: 71.99rem) { .cover { aspect-ratio: 640 / 430; object-position: 50% 72%; } }
@@ -168,6 +168,8 @@ footer { padding: 1rem 0 calc(1.75rem + env(safe-area-inset-bottom)); }
 @media (max-width: 39.99rem) { .hermetic .cover { object-position: 50% 74%; } }
 @media (min-width: 40rem) and (max-width: 71.99rem) { .hermetic .cover { object-position: 50% 58%; } }
 @media (min-width: 72rem) { .hermetic .cover.cover { object-position: 50% 71%; } }
+/* Keeps the whole head in view on tablets */
+@media (min-width: 40rem) and (max-width: 71.99rem) { .principles .cover { object-position: 50% 58%; } }
 /* This book has more words, so on small laptops they sit closer, to keep the cover's lettering out of view */
 @media (min-width: 72rem) and (max-width: 87.5rem) {
   .hermetic .label.label { gap: .55rem; padding-right: 1.5rem; padding-left: 2.5rem; }

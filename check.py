@@ -15,6 +15,7 @@ BOOKS = {
     "The_Four_Gospels.epub": "b21e82673e0b61478dc59e13b903f4e7d002f02d4e0a245577485d6dfa6eb6cb",
     "The_Hermetic_Writings.epub": "4c63bfc563bbd105b49c9e16fbe0be77fef9e750becafa6da841c52d4e6e5217",
     "The_Lotus_Sutra_A_New_Translation_from_the_Chinese.epub": "df42fde6652bda0cad0c7706a7846ba7173e6300b8847285de53ff1d8673bb2a",
+    "The_Three_Principles.epub": "2bc8d9e443e1a1ff9d6941dd4c67305bbd061eb0c80e4a642e893e5478e2d9ab",
     "World_Religions.epub": "70344d0c49702266d806f950eeec0cca4e38bad82bad15206c71946379d04597",
 }
 
